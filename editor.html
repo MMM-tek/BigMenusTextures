@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Big Menus - Inventory Texture Editor</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: system-ui, Arial, sans-serif;
+            background: #1a1a1a;
+            color: #eee;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #sidebar {
+            width: 280px;
+            background: #252525;
+            padding: 15px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            border-right: 1px solid #333;
+        }
+        #canvas-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #111;
+            position: relative;
+        }
+        canvas {
+            background: #222;
+            image-rendering: pixelated;
+            border: 1px solid #444;
+            cursor: crosshair;
+        }
+        h2, h3 { margin-top: 0; color: #9f9; }
+        button, input, select {
+            width: 100%;
+            margin: 6px 0;
+            padding: 8px;
+            background: #333;
+            color: #fff;
+            border: 1px solid #555;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button:hover { background: #444; }
+        .section { margin-bottom: 20px; }
+        #status {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+            background: #1e1e1e;
+            padding: 6px;
+            border-radius: 4px;
+        }
+        .item-grid img {
+            width: 32px;
+            height: 32px;
+            image-rendering: pixelated;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .item-grid img:hover, .item-grid img.selected {
+            border-color: #9f9;
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar">
+        <h2>Big Menus Editor</h2>
+
+        <div class="section">
+            <h3>Base</h3>
+            <button onclick="loadVanillaChest()">Cargar Chest 54 slots (vanilla)</button>
+            <button onclick="loadEmpty()">Lienzo vacío 176x222</button>
+            <input type="file" id="uploadBase" accept="image/*" onchange="uploadBase(this)">
+            <label style="font-size:13px">Subir textura base (PNG)</label>
+        </div>
+
+        <div class="section">
+            <h3>Items</h3>
+            <input type="text" id="itemSearch" placeholder="Buscar item (ej: diamond)" oninput="filterItems()">
+            <div id="itemGrid" class="item-grid"></div>
+            <p style="font-size:12px;color:#aaa;">Selecciona un item y haz clic en el canvas para colocarlo.</p>
+        </div>
+
+        <div class="section">
+            <h3>Herramientas</h3>
+            <button onclick="setTool('place')">Colocar item</button>
+            <button onclick="setTool('erase')">Borrar</button>
+            <button onclick="clearCanvas()">Limpiar todo</button>
+        </div>
+
+        <div class="section">
+            <h3>Exportar</h3>
+            <button onclick="exportPNG()">Descargar PNG</button>
+            <button onclick="exportForPack()">Exportar para Resource Pack</button>
+        </div>
+
+        <div id="status">Listo. Carga una base para empezar.</div>
+    </div>
+
+    <div id="canvas-container">
+        <canvas id="editor" width="176" height="222"></canvas>
+    </div>
+
+<script>
+const canvas = document.getElementById('editor');
+const ctx = canvas.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+
+let currentTool = 'place';
+let selectedItem = null;
+let baseImage = null;
+let items = [];
+
+// Vanilla large chest size (54 slots)
+const WIDTH = 176;
+const HEIGHT = 222;
+
+function setStatus(msg) {
+    document.getElementById('status').textContent = msg;
+}
+
+function setTool(tool) {
+    currentTool = tool;
+    setStatus('Herramienta: ' + tool);
+}
+
+async function loadVanillaChest() {
+    setStatus('Cargando textura vanilla...');
+    // Using a known public source for vanilla generic_54.png (you can replace with your own host)
+    const url = 'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/gui/container/generic_54.png';
+    try {
+        const img = await loadImage(url);
+        baseImage = img;
+        drawBase();
+        setStatus('Chest vanilla cargado (54 slots).');
+    } catch (e) {
+        setStatus('Error al cargar vanilla. Sube un PNG manualmente.');
+        console.error(e);
+    }
+}
+
+function loadEmpty() {
+    baseImage = null;
+    ctx.clearRect(0, 0, WIDTH, HEIGHT);
+    // Draw a simple gray panel as reference
+    ctx.fillStyle = '#8b8b8b';
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+    ctx.strokeStyle = '#555';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(7, 17, 162, 188);
+    setStatus('Lienzo vacío listo (176x222).');
+}
+
+function uploadBase(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+            baseImage = img;
+            drawBase();
+            setStatus('Base personalizada cargada.');
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function drawBase() {
+    ctx.clearRect(0, 0, WIDTH, HEIGHT);
+    if (baseImage) {
+        ctx.drawImage(baseImage, 0, 0, WIDTH, HEIGHT);
+    }
+}
+
+function loadImage(src) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+    });
+}
+
+// Simple item list (common Minecraft items) - expand as needed
+const COMMON_ITEMS = [
+    'diamond', 'emerald', 'gold_ingot', 'iron_ingot', 'netherite_ingot',
+    'diamond_sword', 'diamond_pickaxe', 'bow', 'arrow', 'ender_pearl',
+    'chest', 'ender_chest', 'shulker_box', 'hopper', 'crafting_table',
+    'compass', 'clock', 'book', 'enchanted_book', 'experience_bottle',
+    'golden_apple', 'apple', 'bread', 'cooked_beef', 'potion',
+    'barrier', 'structure_void', 'light', 'air'
+];
+
+async function loadItemIcons() {
+    const grid = document.getElementById('itemGrid');
+    grid.innerHTML = '';
+    setStatus('Cargando iconos de items...');
+
+    for (const name of COMMON_ITEMS) {
+        const img = document.createElement('img');
+        img.title = name;
+        img.alt = name;
+        // Using a public Minecraft item texture CDN / raw GitHub assets
+        img.src = `https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/${name}.png`;
+        img.onerror = () => img.style.display = 'none';
+        img.onclick = () => selectItem(name, img);
+        grid.appendChild(img);
+    }
+    setStatus('Iconos cargados. Selecciona uno.');
+}
+
+function selectItem(name, imgEl) {
+    document.querySelectorAll('#itemGrid img').forEach(i => i.classList.remove('selected'));
+    imgEl.classList.add('selected');
+    selectedItem = name;
+    setStatus('Item seleccionado: ' + name);
+}
+
+function filterItems() {
+    const q = document.getElementById('itemSearch').value.toLowerCase();
+    document.querySelectorAll('#itemGrid img').forEach(img => {
+        img.style.display = img.alt.includes(q) ? '' : 'none';
+    });
+}
+
+canvas.addEventListener('click', async (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = Math.floor((e.clientX - rect.left) * scaleX);
+    const y = Math.floor((e.clientY - rect.top) * scaleY);
+
+    if (currentTool === 'erase') {
+        // Simple erase: redraw base in a small area (or clear)
+        ctx.clearRect(x - 8, y - 8, 16, 16);
+        if (baseImage) {
+            ctx.drawImage(baseImage, x - 8, y - 8, 16, 16, x - 8, y - 8, 16, 16);
+        }
+        return;
+    }
+
+    if (currentTool === 'place' && selectedItem) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+            ctx.drawImage(img, x - 8, y - 8, 16, 16);
+        };
+        img.src = `https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/${selectedItem}.png`;
+    }
+});
+
+function clearCanvas() {
+    if (confirm('¿Limpiar el canvas?')) {
+        drawBase();
+        setStatus('Canvas limpiado.');
+    }
+}
+
+function exportPNG() {
+    const a = document.createElement('a');
+    a.download = 'bigmenus-inventory.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+    setStatus('PNG descargado.');
+}
+
+function exportForPack() {
+    // For now just download the PNG. Later can generate font JSON + pack structure.
+    exportPNG();
+    alert('PNG descargado. Para usarlo en el resource pack, colócalo como textura de inventario o glyph.');
+}
+
+// Init
+loadItemIcons();
+loadEmpty();
+</script>
+</body>
+</html>
