@@ -3,14 +3,15 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/bigmenus_54_gui.png",
-      "ascent": 13,
+      "ascent": -13,
       "height": 222,
       "chars": ["\uF801"]
     },
     {
       "type": "space",
       "advances": {
-        "\uF802": -176
+        "\uF802": -8,
+        "\uF803": -176
       }
     }
   ]
