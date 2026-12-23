@@ -1,0 +1,87 @@
+name: Build Resource Pack
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'BigMenus/**'
+      - 'pack.mcmeta'
+      - '.github/workflows/build-pack.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare resource pack structure
+        run: |
+          mkdir -p pack/assets/minecraft/textures/gui/container
+          mkdir -p pack/assets/minecraft/textures/item
+          mkdir -p pack/assets/minecraft/textures/font
+
+          # Copy pack.mcmeta
+          cp pack.mcmeta pack/
+
+          # Map textures from BigMenus/ folder
+          # generic_54_gui.png or bigmenus_generic_54_gui.png → default chest background
+          # This is shown when there is NO custom menu (so the inventory is not invisible)
+          if [ -f BigMenus/generic_54_gui.png ]; then
+            cp BigMenus/generic_54_gui.png pack/assets/minecraft/textures/gui/container/generic_54.png
+          elif [ -f BigMenus/bigmenus_generic_54_gui.png ]; then
+            cp BigMenus/bigmenus_generic_54_gui.png pack/assets/minecraft/textures/gui/container/generic_54.png
+          fi
+
+          # Custom GUI background (used via Unicode / font method or custom)
+          if [ -f BigMenus/bigmenus_54_gui.png ]; then
+            cp BigMenus/bigmenus_54_gui.png pack/assets/minecraft/textures/gui/container/bigmenus_54_gui.png
+          fi
+
+          # nop texture — used to cover empty slots so they look like there is no slot
+          if [ -f BigMenus/bigmenus_nop.png ]; then
+            cp BigMenus/bigmenus_nop.png pack/assets/minecraft/textures/item/bm_nop.png
+          fi
+
+          # Also keep a copy of the original name for reference
+          if [ -f BigMenus/bigmenus_generic_54_gui.png ]; then
+            cp BigMenus/bigmenus_generic_54_gui.png pack/assets/minecraft/textures/gui/container/bm_generic_54_gui.png
+          fi
+
+          echo "Pack structure prepared:"
+          find pack -type f | sort
+
+      - name: Create ZIP
+        run: |
+          cd pack
+          zip -r ../BigMenusTextures.zip .
+          ls -lh ../BigMenusTextures.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BigMenusTextures
+          path: BigMenusTextures.zip
+
+      - name: Create or update release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Big Menus Textures
+          files: BigMenusTextures.zip
+          body: |
+            Automatic build of the Big Menus resource pack.
+            
+            Contains:
+            - Default generic_54.png (shown when not using a custom menu)
+            - Custom Big Menus GUI background
+            - bm_nop item texture (to hide slots)
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
