@@ -2,8 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Big Menus - Inventory Texture Editor</title>
+    <title>Big Menus - Pixel Art Inventory Editor</title>
     <style>
+        * { box-sizing: border-box; }
         body {
             margin: 0;
             font-family: system-ui, Arial, sans-serif;
@@ -14,53 +15,72 @@
             overflow: hidden;
         }
         #sidebar {
-            width: 280px;
+            width: 300px;
             background: #252525;
-            padding: 15px;
-            box-sizing: border-box;
+            padding: 12px;
             overflow-y: auto;
             border-right: 1px solid #333;
+            flex-shrink: 0;
         }
-        #canvas-container {
+        #canvas-wrap {
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             background: #111;
             position: relative;
+            overflow: auto;
         }
-        canvas {
-            background: #222;
+        #editor {
             image-rendering: pixelated;
-            border: 1px solid #444;
+            background: #333;
+            border: 1px solid #555;
             cursor: crosshair;
         }
-        h2, h3 { margin-top: 0; color: #9f9; }
+        h2, h3 { margin: 8px 0; color: #9f9; font-size: 16px; }
         button, input, select {
             width: 100%;
-            margin: 6px 0;
-            padding: 8px;
+            margin: 4px 0;
+            padding: 7px;
             background: #333;
             color: #fff;
             border: 1px solid #555;
             border-radius: 4px;
-            box-sizing: border-box;
+            font-size: 13px;
         }
         button:hover { background: #444; }
-        .section { margin-bottom: 20px; }
+        button.active { background: #2a5; border-color: #4c8; }
+        .section { margin-bottom: 16px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .row { display: flex; gap: 6px; }
+        .row button, .row input { flex: 1; }
+        #colors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 6px 0;
+        }
+        .color {
+            width: 22px;
+            height: 22px;
+            border: 1px solid #555;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+        .color.selected { outline: 2px solid #fff; }
         #status {
             font-size: 12px;
             color: #aaa;
-            margin-top: 10px;
+            margin-top: 8px;
+            min-height: 32px;
         }
         .item-grid {
             display: grid;
             grid-template-columns: repeat(6, 1fr);
-            gap: 4px;
-            max-height: 200px;
+            gap: 3px;
+            max-height: 180px;
             overflow-y: auto;
             background: #1e1e1e;
-            padding: 6px;
+            padding: 4px;
             border-radius: 4px;
         }
         .item-grid img {
@@ -70,9 +90,8 @@
             cursor: pointer;
             border: 1px solid transparent;
         }
-        .item-grid img:hover, .item-grid img.selected {
-            border-color: #9f9;
-        }
+        .item-grid img.selected { border-color: #9f9; }
+        #zoom-info { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 4px 8px; border-radius: 4px; font-size: 12px; }
     </style>
 </head>
 <body>
@@ -81,37 +100,61 @@
 
         <div class="section">
             <h3>Base</h3>
-            <button onclick="loadVanillaChest()">Cargar Chest 54 slots (vanilla)</button>
-            <button onclick="loadEmpty()">Lienzo vacío 176x222</button>
-            <input type="file" id="uploadBase" accept="image/*" onchange="uploadBase(this)">
-            <label style="font-size:13px">Subir textura base (PNG)</label>
-        </div>
-
-        <div class="section">
-            <h3>Items</h3>
-            <input type="text" id="itemSearch" placeholder="Buscar item (ej: diamond)" oninput="filterItems()">
-            <div id="itemGrid" class="item-grid"></div>
-            <p style="font-size:12px;color:#aaa;">Selecciona un item y haz clic en el canvas para colocarlo.</p>
+            <button onclick="loadVanilla()">Cargar Chest 54 slots</button>
+            <button onclick="newCanvas()">Nuevo lienzo 176x222</button>
+            <input type="file" id="upload" accept="image/png" onchange="uploadImage(this)">
         </div>
 
         <div class="section">
             <h3>Herramientas</h3>
-            <button onclick="setTool('place')">Colocar item</button>
-            <button onclick="setTool('erase')">Borrar</button>
-            <button onclick="clearCanvas()">Limpiar todo</button>
+            <div class="row">
+                <button id="tool-pencil" class="active" onclick="setTool('pencil')">Lápiz</button>
+                <button id="tool-eraser" onclick="setTool('eraser')">Goma</button>
+            </div>
+            <div class="row">
+                <button id="tool-fill" onclick="setTool('fill')">Rellenar</button>
+                <button id="tool-picker" onclick="setTool('picker')">Cuentagotas</button>
+            </div>
+            <div class="row">
+                <button id="tool-place" onclick="setTool('place')">Colocar Item</button>
+                <button onclick="toggleGrid()">Mostrar Slots</button>
+            </div>
+            <label style="font-size:12px">Tamaño pincel</label>
+            <input type="range" id="brushSize" min="1" max="8" value="1" oninput="brushSize=this.value">
+        </div>
+
+        <div class="section">
+            <h3>Color</h3>
+            <input type="color" id="colorPicker" value="#ffffff" oninput="setColor(this.value)">
+            <div id="colors"></div>
+            <button onclick="addCurrentColor()">Añadir color a paleta</button>
+        </div>
+
+        <div class="section">
+            <h3>Items Minecraft</h3>
+            <input type="text" id="itemSearch" placeholder="Buscar item..." oninput="filterItems()">
+            <div id="itemGrid" class="item-grid"></div>
+            <p style="font-size:11px;color:#aaa;">Selecciona item y haz clic en un slot.</p>
+        </div>
+
+        <div class="section">
+            <h3>Item personalizado</h3>
+            <button onclick="startCustomItem()">Crear item 16x16</button>
+            <button onclick="exportCustomItem()">Exportar item actual</button>
         </div>
 
         <div class="section">
             <h3>Exportar</h3>
-            <button onclick="exportPNG()">Descargar PNG</button>
-            <button onclick="exportForPack()">Exportar para Resource Pack</button>
+            <button onclick="downloadPNG()">Descargar PNG</button>
+            <button onclick="downloadWithGrid()">PNG + slots visibles</button>
         </div>
 
-        <div id="status">Listo. Carga una base para empezar.</div>
+        <div id="status">Listo. Carga o crea un lienzo.</div>
     </div>
 
-    <div id="canvas-container">
+    <div id="canvas-wrap">
         <canvas id="editor" width="176" height="222"></canvas>
+        <div id="zoom-info">Zoom: 4x | 176x222</div>
     </div>
 
 <script>
@@ -119,117 +162,234 @@ const canvas = document.getElementById('editor');
 const ctx = canvas.getContext('2d');
 ctx.imageSmoothingEnabled = false;
 
-let currentTool = 'place';
+let tool = 'pencil';
+let color = '#ffffff';
+let brushSize = 1;
+let drawing = false;
+let showGrid = true;
 let selectedItem = null;
-let baseImage = null;
-let items = [];
+let customItemMode = false;
 
-// Vanilla large chest size (54 slots)
-const WIDTH = 176;
-const HEIGHT = 222;
+// Slot positions for large chest (54 slots) - approximate vanilla
+const SLOT_START_X = 8;
+const SLOT_START_Y = 18;
+const SLOT_SIZE = 18;
+
+const palette = [
+    '#000000','#ffffff','#ff0000','#00ff00','#0000ff','#ffff00','#ff00ff','#00ffff',
+    '#8b8b8b','#c6c6c6','#373737','#5a5a5a','#7f7f7f','#a0a0a0','#4a2c0a','#8b5a2b'
+];
 
 function setStatus(msg) {
     document.getElementById('status').textContent = msg;
 }
 
-function setTool(tool) {
-    currentTool = tool;
-    setStatus('Herramienta: ' + tool);
+function setTool(t) {
+    tool = t;
+    document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active'));
+    const btn = document.getElementById('tool-' + t);
+    if (btn) btn.classList.add('active');
+    setStatus('Herramienta: ' + t);
 }
 
-async function loadVanillaChest() {
-    setStatus('Cargando textura vanilla...');
-    // Using a known public source for vanilla generic_54.png (you can replace with your own host)
-    const url = 'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/gui/container/generic_54.png';
-    try {
-        const img = await loadImage(url);
-        baseImage = img;
-        drawBase();
-        setStatus('Chest vanilla cargado (54 slots).');
-    } catch (e) {
-        setStatus('Error al cargar vanilla. Sube un PNG manualmente.');
-        console.error(e);
+function setColor(c) {
+    color = c;
+    document.getElementById('colorPicker').value = c;
+}
+
+function renderPalette() {
+    const div = document.getElementById('colors');
+    div.innerHTML = '';
+    palette.forEach(c => {
+        const el = document.createElement('div');
+        el.className = 'color';
+        el.style.background = c;
+        el.onclick = () => setColor(c);
+        div.appendChild(el);
+    });
+}
+
+function addCurrentColor() {
+    if (!palette.includes(color)) {
+        palette.push(color);
+        renderPalette();
     }
 }
 
-function loadEmpty() {
-    baseImage = null;
-    ctx.clearRect(0, 0, WIDTH, HEIGHT);
-    // Draw a simple gray panel as reference
+function newCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#8b8b8b';
-    ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    ctx.strokeStyle = '#555';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(7, 17, 162, 188);
-    setStatus('Lienzo vacío listo (176x222).');
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    drawSlotGuides();
+    setStatus('Nuevo lienzo creado.');
 }
 
-function uploadBase(input) {
+function drawSlotGuides() {
+    if (!showGrid) return;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,0,0.35)';
+    ctx.lineWidth = 1;
+    for (let row = 0; row < 6; row++) {
+        for (let col = 0; col < 9; col++) {
+            const x = SLOT_START_X + col * SLOT_SIZE;
+            const y = SLOT_START_Y + row * SLOT_SIZE;
+            ctx.strokeRect(x, y, 16, 16);
+        }
+    }
+    ctx.restore();
+}
+
+function toggleGrid() {
+    showGrid = !showGrid;
+    redraw();
+    setStatus('Slots ' + (showGrid ? 'visibles' : 'ocultos'));
+}
+
+async function loadVanilla() {
+    setStatus('Cargando vanilla...');
+    try {
+        const img = await loadImage('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/gui/container/generic_54.png');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, 176, 222);
+        drawSlotGuides();
+        setStatus('Chest vanilla cargado.');
+    } catch (e) {
+        setStatus('Error al cargar vanilla. Usa Nuevo lienzo.');
+    }
+}
+
+function uploadImage(input) {
     const file = input.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = e => {
         const img = new Image();
         img.onload = () => {
-            baseImage = img;
-            drawBase();
-            setStatus('Base personalizada cargada.');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            drawSlotGuides();
+            setStatus('Imagen cargada.');
         };
         img.src = e.target.result;
     };
     reader.readAsDataURL(file);
 }
 
-function drawBase() {
-    ctx.clearRect(0, 0, WIDTH, HEIGHT);
-    if (baseImage) {
-        ctx.drawImage(baseImage, 0, 0, WIDTH, HEIGHT);
-    }
-}
-
 function loadImage(src) {
-    return new Promise((resolve, reject) => {
+    return new Promise((res, rej) => {
         const img = new Image();
         img.crossOrigin = 'anonymous';
-        img.onload = () => resolve(img);
-        img.onerror = reject;
+        img.onload = () => res(img);
+        img.onerror = rej;
         img.src = src;
     });
 }
 
-// Simple item list (common Minecraft items) - expand as needed
-const COMMON_ITEMS = [
-    'diamond', 'emerald', 'gold_ingot', 'iron_ingot', 'netherite_ingot',
-    'diamond_sword', 'diamond_pickaxe', 'bow', 'arrow', 'ender_pearl',
-    'chest', 'ender_chest', 'shulker_box', 'hopper', 'crafting_table',
-    'compass', 'clock', 'book', 'enchanted_book', 'experience_bottle',
-    'golden_apple', 'apple', 'bread', 'cooked_beef', 'potion',
-    'barrier', 'structure_void', 'light', 'air'
-];
+function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    return {
+        x: Math.floor((e.clientX - rect.left) * scaleX),
+        y: Math.floor((e.clientY - rect.top) * scaleY)
+    };
+}
 
-async function loadItemIcons() {
+canvas.addEventListener('mousedown', e => {
+    drawing = true;
+    const p = getPos(e);
+    handleTool(p.x, p.y, true);
+});
+
+canvas.addEventListener('mousemove', e => {
+    if (!drawing) return;
+    const p = getPos(e);
+    handleTool(p.x, p.y, false);
+});
+
+canvas.addEventListener('mouseup', () => drawing = false);
+canvas.addEventListener('mouseleave', () => drawing = false);
+
+function handleTool(x, y, isClick) {
+    if (tool === 'pencil') {
+        ctx.fillStyle = color;
+        ctx.fillRect(x - Math.floor(brushSize/2), y - Math.floor(brushSize/2), brushSize, brushSize);
+    } else if (tool === 'eraser') {
+        ctx.clearRect(x - Math.floor(brushSize/2), y - Math.floor(brushSize/2), brushSize, brushSize);
+    } else if (tool === 'picker') {
+        const data = ctx.getImageData(x, y, 1, 1).data;
+        const hex = '#' + [data[0],data[1],data[2]].map(v => v.toString(16).padStart(2,'0')).join('');
+        setColor(hex);
+        setStatus('Color cogido: ' + hex);
+    } else if (tool === 'fill' && isClick) {
+        floodFill(x, y);
+    } else if (tool === 'place' && selectedItem && isClick) {
+        placeItemAt(x, y);
+    }
+}
+
+function floodFill(startX, startY) {
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imgData.data;
+    const target = getPixel(data, startX, startY);
+    const fill = hexToRgb(color);
+    if (colorsMatch(target, fill)) return;
+
+    const stack = [[startX, startY]];
+    const visited = new Set();
+
+    while (stack.length) {
+        const [x, y] = stack.pop();
+        if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) continue;
+        const key = y * canvas.width + x;
+        if (visited.has(key)) continue;
+        visited.add(key);
+
+        const current = getPixel(data, x, y);
+        if (!colorsMatch(current, target)) continue;
+
+        setPixel(data, x, y, fill);
+        stack.push([x+1,y],[x-1,y],[x,y+1],[x,y-1]);
+    }
+    ctx.putImageData(imgData, 0, 0);
+}
+
+function getPixel(data, x, y) {
+    const i = (y * canvas.width + x) * 4;
+    return [data[i], data[i+1], data[i+2], data[i+3]];
+}
+function setPixel(data, x, y, rgb) {
+    const i = (y * canvas.width + x) * 4;
+    data[i] = rgb[0]; data[i+1] = rgb[1]; data[i+2] = rgb[2]; data[i+3] = 255;
+}
+function colorsMatch(a, b) {
+    return Math.abs(a[0]-b[0]) < 10 && Math.abs(a[1]-b[1]) < 10 && Math.abs(a[2]-b[2]) < 10;
+}
+function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n>>16)&255, (n>>8)&255, n&255];
+}
+
+// Items
+const ITEMS = ['diamond','emerald','gold_ingot','iron_ingot','netherite_ingot','diamond_sword','bow','ender_pearl','chest','compass','book','golden_apple','barrier'];
+
+async function loadItems() {
     const grid = document.getElementById('itemGrid');
     grid.innerHTML = '';
-    setStatus('Cargando iconos de items...');
-
-    for (const name of COMMON_ITEMS) {
+    for (const name of ITEMS) {
         const img = document.createElement('img');
         img.title = name;
         img.alt = name;
-        // Using a public Minecraft item texture CDN / raw GitHub assets
         img.src = `https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/${name}.png`;
-        img.onerror = () => img.style.display = 'none';
-        img.onclick = () => selectItem(name, img);
+        img.onclick = () => {
+            document.querySelectorAll('#itemGrid img').forEach(i => i.classList.remove('selected'));
+            img.classList.add('selected');
+            selectedItem = name;
+            setTool('place');
+            setStatus('Item: ' + name);
+        };
         grid.appendChild(img);
     }
-    setStatus('Iconos cargados. Selecciona uno.');
-}
-
-function selectItem(name, imgEl) {
-    document.querySelectorAll('#itemGrid img').forEach(i => i.classList.remove('selected'));
-    imgEl.classList.add('selected');
-    selectedItem = name;
-    setStatus('Item seleccionado: ' + name);
 }
 
 function filterItems() {
@@ -239,40 +399,45 @@ function filterItems() {
     });
 }
 
-canvas.addEventListener('click', async (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    const x = Math.floor((e.clientX - rect.left) * scaleX);
-    const y = Math.floor((e.clientY - rect.top) * scaleY);
+async function placeItemAt(x, y) {
+    if (!selectedItem) return;
+    // Snap to nearest slot
+    const col = Math.round((x - SLOT_START_X) / SLOT_SIZE);
+    const row = Math.round((y - SLOT_START_Y) / SLOT_SIZE);
+    if (col < 0 || col > 8 || row < 0 || row > 5) return;
 
-    if (currentTool === 'erase') {
-        // Simple erase: redraw base in a small area (or clear)
-        ctx.clearRect(x - 8, y - 8, 16, 16);
-        if (baseImage) {
-            ctx.drawImage(baseImage, x - 8, y - 8, 16, 16, x - 8, y - 8, 16, 16);
-        }
-        return;
-    }
+    const sx = SLOT_START_X + col * SLOT_SIZE;
+    const sy = SLOT_START_Y + row * SLOT_SIZE;
 
-    if (currentTool === 'place' && selectedItem) {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-            ctx.drawImage(img, x - 8, y - 8, 16, 16);
-        };
-        img.src = `https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/${selectedItem}.png`;
-    }
-});
-
-function clearCanvas() {
-    if (confirm('¿Limpiar el canvas?')) {
-        drawBase();
-        setStatus('Canvas limpiado.');
-    }
+    try {
+        const img = await loadImage(`https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/${selectedItem}.png`);
+        ctx.drawImage(img, sx, sy, 16, 16);
+        setStatus(`Item colocado en slot ${row*9 + col}`);
+    } catch (e) {}
 }
 
-function exportPNG() {
+function startCustomItem() {
+    // Create a small 16x16 editing area (for simplicity we use the main canvas zoomed conceptually)
+    setStatus('Modo item: dibuja un item 16x16 en cualquier zona. Luego exporta.');
+    customItemMode = true;
+}
+
+function exportCustomItem() {
+    // Export current canvas as 16x16 item (user should draw in top-left or we crop)
+    const temp = document.createElement('canvas');
+    temp.width = 16;
+    temp.height = 16;
+    const tctx = temp.getContext('2d');
+    tctx.imageSmoothingEnabled = false;
+    tctx.drawImage(canvas, 0, 0, 16, 16, 0, 0, 16, 16);
+    const a = document.createElement('a');
+    a.download = 'custom_item.png';
+    a.href = temp.toDataURL('image/png');
+    a.click();
+    setStatus('Item 16x16 exportado.');
+}
+
+function downloadPNG() {
     const a = document.createElement('a');
     a.download = 'bigmenus-inventory.png';
     a.href = canvas.toDataURL('image/png');
@@ -280,15 +445,29 @@ function exportPNG() {
     setStatus('PNG descargado.');
 }
 
-function exportForPack() {
-    // For now just download the PNG. Later can generate font JSON + pack structure.
-    exportPNG();
-    alert('PNG descargado. Para usarlo en el resource pack, colócalo como textura de inventario o glyph.');
+function downloadWithGrid() {
+    const was = showGrid;
+    showGrid = true;
+    drawSlotGuides();
+    downloadPNG();
+    if (!was) {
+        // redraw without if needed - simplified
+    }
+}
+
+function redraw() {
+    // For grid toggle we just redraw guides on top (simple approach)
+    // In a real editor we'd keep layers. This is a simplified version.
 }
 
 // Init
-loadItemIcons();
-loadEmpty();
+renderPalette();
+loadItems();
+newCanvas();
+
+// Zoom visual (CSS)
+canvas.style.width = (176 * 4) + 'px';
+canvas.style.height = (222 * 4) + 'px';
 </script>
 </body>
 </html>
