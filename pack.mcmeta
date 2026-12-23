@@ -1,6 +1,8 @@
 {
   "pack": {
-    "pack_format": 48,
-    "description": "Big Menus Textures - Custom inventory backgrounds and slot fillers (26.3)"
+    "pack_format": 88,
+    "min_format": 88,
+    "max_format": 104,
+    "description": "Big Menus Textures - Custom inventory backgrounds and slot fillers (26.2+)"
   }
 }
