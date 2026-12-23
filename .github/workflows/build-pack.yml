@@ -38,19 +38,16 @@ jobs:
           fi
 
           # Map textures from BigMenus/ folder
-          # Default chest background (normal chests use this)
           if [ -f BigMenus/generic_54_gui.png ]; then
             cp BigMenus/generic_54_gui.png pack/assets/minecraft/textures/gui/container/generic_54.png
           elif [ -f BigMenus/bigmenus_generic_54_gui.png ]; then
             cp BigMenus/bigmenus_generic_54_gui.png pack/assets/minecraft/textures/gui/container/generic_54.png
           fi
 
-          # Custom GUI background (used via Unicode font)
           if [ -f BigMenus/bigmenus_54_gui.png ]; then
             cp BigMenus/bigmenus_54_gui.png pack/assets/minecraft/textures/gui/container/bigmenus_54_gui.png
           fi
 
-          # nop texture — covers slots
           if [ -f BigMenus/bigmenus_nop.png ]; then
             cp BigMenus/bigmenus_nop.png pack/assets/minecraft/textures/item/bm_nop.png
           fi
@@ -64,25 +61,12 @@ jobs:
           zip -r ../BigMenusTextures.zip .
           ls -lh ../BigMenusTextures.zip
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: BigMenusTextures
-          path: BigMenusTextures.zip
-
-      - name: Create or update release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          name: Big Menus Textures
-          files: BigMenusTextures.zip
-          body: |
-            Automatic build of the Big Menus resource pack.
-            
-            Contains:
-            - Default generic_54.png (normal chests)
-            - Custom Big Menus GUI via Unicode font
-            - bm_nop item texture (to hide slots)
-          make_latest: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit the new zip to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          
+          # Remove old zip if it exists and add the new one
+          git add -f BigMenusTextures.zip
+          git commit -m "Update BigMenusTextures.zip (auto-generated)" || echo "No changes to commit"
+          git push
