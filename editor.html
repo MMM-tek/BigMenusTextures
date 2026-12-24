@@ -263,7 +263,14 @@
     ).split(/\s+/);
     const vanillaTexture = material => {
       const id = (material || "").trim().toLowerCase();
-      return id ? `https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/${encodeURIComponent(id)}.png` : "";
+      const special = {
+        clock: "item/clock_00",
+        compass: "item/compass_00",
+        crossbow: "item/crossbow_standby",
+        shield: "entity/shield_base"
+      };
+      const texture = special[id] || `item/${encodeURIComponent(id)}`;
+      return id ? `https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/${texture}.png` : "";
     };
     const state = { items: new Map(), slot: 0, customTextures: new Map() };
     const $ = id => document.getElementById(id);
