@@ -1,473 +1,529 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Big Menus - Pixel Art Inventory Editor</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: system-ui, Arial, sans-serif;
-            background: #1a1a1a;
-            color: #eee;
-            display: flex;
-            height: 100vh;
-            overflow: hidden;
-        }
-        #sidebar {
-            width: 300px;
-            background: #252525;
-            padding: 12px;
-            overflow-y: auto;
-            border-right: 1px solid #333;
-            flex-shrink: 0;
-        }
-        #canvas-wrap {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #111;
-            position: relative;
-            overflow: auto;
-        }
-        #editor {
-            image-rendering: pixelated;
-            background: #333;
-            border: 1px solid #555;
-            cursor: crosshair;
-        }
-        h2, h3 { margin: 8px 0; color: #9f9; font-size: 16px; }
-        button, input, select {
-            width: 100%;
-            margin: 4px 0;
-            padding: 7px;
-            background: #333;
-            color: #fff;
-            border: 1px solid #555;
-            border-radius: 4px;
-            font-size: 13px;
-        }
-        button:hover { background: #444; }
-        button.active { background: #2a5; border-color: #4c8; }
-        .section { margin-bottom: 16px; border-bottom: 1px solid #333; padding-bottom: 10px; }
-        .row { display: flex; gap: 6px; }
-        .row button, .row input { flex: 1; }
-        #colors {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px;
-            margin: 6px 0;
-        }
-        .color {
-            width: 22px;
-            height: 22px;
-            border: 1px solid #555;
-            cursor: pointer;
-            border-radius: 2px;
-        }
-        .color.selected { outline: 2px solid #fff; }
-        #status {
-            font-size: 12px;
-            color: #aaa;
-            margin-top: 8px;
-            min-height: 32px;
-        }
-        .item-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 3px;
-            max-height: 180px;
-            overflow-y: auto;
-            background: #1e1e1e;
-            padding: 4px;
-            border-radius: 4px;
-        }
-        .item-grid img {
-            width: 32px;
-            height: 32px;
-            image-rendering: pixelated;
-            cursor: pointer;
-            border: 1px solid transparent;
-        }
-        .item-grid img.selected { border-color: #9f9; }
-        #zoom-info { position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 4px 8px; border-radius: 4px; font-size: 12px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big Menus — Editor de menús</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #111713;
+      color: #e8eee8;
+      --panel: #1b241e;
+      --line: #35463a;
+      --green: #83d58e;
+      --muted: #a9b8ac;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+      background: #111914;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px;
+    }
+    button { cursor: pointer; }
+    button:hover, button:focus-visible { border-color: var(--green); }
+    header {
+      display: flex;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+    header h1 { margin: 0 auto 0 0; font-size: 19px; color: var(--green); }
+    header label, .field { display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
+    header input, header select { min-width: 130px; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(210px, 280px) minmax(330px, 1fr) minmax(300px, 390px);
+      gap: 12px;
+      padding: 12px;
+      min-height: calc(100vh - 74px);
+    }
+    .panel {
+      min-width: 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px;
+    }
+    h2 { font-size: 15px; margin: 0 0 10px; }
+    h3 { font-size: 13px; margin: 16px 0 8px; color: var(--green); }
+    .muted, small { color: var(--muted); }
+    #catalogSearch { width: 100%; margin-bottom: 8px; }
+    #catalog {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      max-height: 55vh;
+      overflow: auto;
+    }
+    .texture {
+      min-width: 0;
+      display: grid;
+      justify-items: center;
+      gap: 3px;
+      padding: 5px 2px;
+      background: #111914;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .texture:hover { border-color: var(--green); }
+    .texture img, #itemPreview {
+      width: 32px;
+      height: 32px;
+      image-rendering: pixelated;
+      object-fit: contain;
+    }
+    .texture span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 9px; }
+    #customTexture { width: 100%; font-size: 11px; }
+    #customNote { font-size: 11px; line-height: 1.4; }
+    #chestWrap { display: grid; place-items: center; min-height: 360px; overflow: auto; }
+    #chest {
+      display: grid;
+      grid-template-columns: repeat(9, 48px);
+      gap: 3px;
+      padding: 26px 18px 18px;
+      background: #795b3f;
+      border: 5px solid #b18b5c;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 3px #553c2a, 0 12px 25px #0008;
+    }
+    .slot {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 3px;
+      background: #302a24;
+      border: 2px solid #b4a08a;
+      border-right-color: #51463b;
+      border-bottom-color: #51463b;
+      image-rendering: pixelated;
+    }
+    .slot.selected { outline: 2px solid #ffe36b; outline-offset: 1px; }
+    .slot img { width: 36px; height: 36px; object-fit: contain; image-rendering: pixelated; }
+    .slot .empty { color: #857c71; font-size: 10px; }
+    .slot .amount { position: absolute; right: 2px; bottom: 0; color: white; text-shadow: 1px 1px #111; font-size: 11px; }
+    .form { display: grid; gap: 9px; }
+    .form input, .form select, .form textarea { width: 100%; }
+    .form textarea { min-height: 62px; resize: vertical; }
+    .form .check { display: flex; align-items: center; gap: 8px; }
+    .form .check input { width: auto; }
+    .item-tools { display: flex; gap: 6px; align-items: center; }
+    .item-tools button { flex: 1; }
+    #jsonOutput {
+      width: 100%;
+      min-height: 220px;
+      max-height: 34vh;
+      overflow: auto;
+      white-space: pre;
+      font: 11px/1.45 ui-monospace, monospace;
+      background: #101511;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 9px;
+    }
+    .actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+    .actions button { flex: 1; min-width: 100px; }
+    .primary { color: #102014; background: var(--green); border-color: var(--green); font-weight: 700; }
+    #status { min-height: 18px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+    @media (max-width: 1000px) {
+      main { grid-template-columns: minmax(190px, 260px) minmax(320px, 1fr); }
+      #outputPanel { grid-column: 1 / -1; }
+      #jsonOutput { max-height: 300px; }
+    }
+    @media (max-width: 650px) {
+      main { grid-template-columns: 1fr; }
+      #outputPanel { grid-column: auto; }
+      #chest { grid-template-columns: repeat(9, minmax(30px, 42px)); padding: 16px 10px 10px; }
+      .slot { width: 100%; height: auto; aspect-ratio: 1; }
+      header h1 { width: 100%; }
+    }
+  </style>
 </head>
 <body>
-    <div id="sidebar">
-        <h2>Big Menus Editor</h2>
+  <header>
+    <h1>Big Menus · Editor JSON</h1>
+    <label>Archivo
+      <input id="menuName" value="mi_menu" maxlength="48">
+    </label>
+    <label>Título del menú
+      <input id="menuTitle" value="&amp;aMi menú" maxlength="80">
+    </label>
+    <label>Filas
+      <select id="menuRows">
+        <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+        <option value="4">4</option><option value="5">5</option><option value="6" selected>6</option>
+      </select>
+    </label>
+    <label>Fondo
+      <select id="background">
+        <option value="generic_1">generic_1</option><option value="generic_2">generic_2</option>
+        <option value="generic_3">generic_3</option><option value="generic_4">generic_4</option>
+        <option value="generic_5">generic_5</option><option value="generic_6" selected>generic_6</option>
+        <option value="cofre_doble">cofre_doble</option>
+      </select>
+    </label>
+    <label>Fondo propio (opcional)
+      <input id="customBackground" placeholder="id definido en config.json">
+    </label>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>Texturas</h2>
+      <input id="catalogSearch" type="search" placeholder="Buscar item vanilla…">
+      <div id="catalog" aria-label="Texturas de Minecraft"></div>
+      <h3>Textura propia</h3>
+      <input id="customTexture" type="file" accept="image/png">
+      <p id="customNote" class="muted">Sube un PNG para usarlo como vista previa. Añade el modelo de tu resource pack; la imagen no se incluye en el JSON.</p>
+      <div id="status" role="status">Elige una casilla y añade un item.</div>
+    </section>
 
-        <div class="section">
-            <h3>Base</h3>
-            <button onclick="loadVanilla()">Cargar Chest 54 slots</button>
-            <button onclick="newCanvas()">Nuevo lienzo 176x222</button>
-            <input type="file" id="upload" accept="image/png" onchange="uploadImage(this)">
+    <section class="panel">
+      <h2>Vista previa del inventario · <span id="slotCount">54</span> casillas</h2>
+      <div id="chestWrap"><div id="chest" aria-label="Inventario del menú"></div></div>
+      <p class="muted">Selecciona una casilla y pulsa una textura para prepararla. Usa “Guardar item” para ponerla en el menú.</p>
+    </section>
+
+    <section class="panel" id="outputPanel">
+      <h2>Item de la casilla <span id="selectedNumber">1</span></h2>
+      <div class="form">
+        <label class="field">Material vanilla
+          <input id="material" value="STONE" list="materials" autocomplete="off">
+          <datalist id="materials"></datalist>
+        </label>
+        <label class="field">Nombre (códigos de color con &amp;)
+          <input id="itemName" placeholder="&amp;aPulsa aquí">
+        </label>
+        <label class="field">Cantidad
+          <input id="amount" type="number" min="1" max="64" value="1">
+        </label>
+        <label class="field">Modelo del resource pack (opcional)
+          <input id="model" placeholder="mi_pack:mi_item">
+        </label>
+        <label class="field">Lore, una línea por renglón
+          <textarea id="lore" placeholder="&amp;7Descripción"></textarea>
+        </label>
+        <label class="check"><input id="glow" type="checkbox"> Brillo de encantamiento</label>
+        <div class="item-tools">
+          <img id="itemPreview" alt="Vista previa del item">
+          <button id="saveItem" type="button">Guardar item</button>
+          <button id="removeItem" type="button">Quitar</button>
         </div>
-
-        <div class="section">
-            <h3>Herramientas</h3>
-            <div class="row">
-                <button id="tool-pencil" class="active" onclick="setTool('pencil')">Lápiz</button>
-                <button id="tool-eraser" onclick="setTool('eraser')">Goma</button>
-            </div>
-            <div class="row">
-                <button id="tool-fill" onclick="setTool('fill')">Rellenar</button>
-                <button id="tool-picker" onclick="setTool('picker')">Cuentagotas</button>
-            </div>
-            <div class="row">
-                <button id="tool-place" onclick="setTool('place')">Colocar Item</button>
-                <button onclick="toggleGrid()">Mostrar Slots</button>
-            </div>
-            <label style="font-size:12px">Tamaño pincel</label>
-            <input type="range" id="brushSize" min="1" max="8" value="1" oninput="brushSize=this.value">
-        </div>
-
-        <div class="section">
-            <h3>Color</h3>
-            <input type="color" id="colorPicker" value="#ffffff" oninput="setColor(this.value)">
-            <div id="colors"></div>
-            <button onclick="addCurrentColor()">Añadir color a paleta</button>
-        </div>
-
-        <div class="section">
-            <h3>Items Minecraft</h3>
-            <input type="text" id="itemSearch" placeholder="Buscar item..." oninput="filterItems()">
-            <div id="itemGrid" class="item-grid"></div>
-            <p style="font-size:11px;color:#aaa;">Selecciona item y haz clic en un slot.</p>
-        </div>
-
-        <div class="section">
-            <h3>Item personalizado</h3>
-            <button onclick="startCustomItem()">Crear item 16x16</button>
-            <button onclick="exportCustomItem()">Exportar item actual</button>
-        </div>
-
-        <div class="section">
-            <h3>Exportar</h3>
-            <button onclick="downloadPNG()">Descargar PNG</button>
-            <button onclick="downloadWithGrid()">PNG + slots visibles</button>
-        </div>
-
-        <div id="status">Listo. Carga o crea un lienzo.</div>
-    </div>
-
-    <div id="canvas-wrap">
-        <canvas id="editor" width="176" height="222"></canvas>
-        <div id="zoom-info">Zoom: 4x | 176x222</div>
-    </div>
-
-<script>
-const canvas = document.getElementById('editor');
-const ctx = canvas.getContext('2d');
-ctx.imageSmoothingEnabled = false;
-
-let tool = 'pencil';
-let color = '#ffffff';
-let brushSize = 1;
-let drawing = false;
-let showGrid = true;
-let selectedItem = null;
-let customItemMode = false;
-
-// Slot positions for large chest (54 slots) - approximate vanilla
-const SLOT_START_X = 8;
-const SLOT_START_Y = 18;
-const SLOT_SIZE = 18;
-
-const palette = [
-    '#000000','#ffffff','#ff0000','#00ff00','#0000ff','#ffff00','#ff00ff','#00ffff',
-    '#8b8b8b','#c6c6c6','#373737','#5a5a5a','#7f7f7f','#a0a0a0','#4a2c0a','#8b5a2b'
-];
-
-function setStatus(msg) {
-    document.getElementById('status').textContent = msg;
-}
-
-function setTool(t) {
-    tool = t;
-    document.querySelectorAll('#sidebar button').forEach(b => b.classList.remove('active'));
-    const btn = document.getElementById('tool-' + t);
-    if (btn) btn.classList.add('active');
-    setStatus('Herramienta: ' + t);
-}
-
-function setColor(c) {
-    color = c;
-    document.getElementById('colorPicker').value = c;
-}
-
-function renderPalette() {
-    const div = document.getElementById('colors');
-    div.innerHTML = '';
-    palette.forEach(c => {
-        const el = document.createElement('div');
-        el.className = 'color';
-        el.style.background = c;
-        el.onclick = () => setColor(c);
-        div.appendChild(el);
-    });
-}
-
-function addCurrentColor() {
-    if (!palette.includes(color)) {
-        palette.push(color);
-        renderPalette();
+        <label class="field">Desplazamiento del título (píxeles)
+          <input id="titleX" type="number" min="-500" max="500" value="0">
+        </label>
+      </div>
+      <h3>JSON generado</h3>
+      <pre id="jsonOutput" aria-live="polite"></pre>
+      <div class="actions">
+        <button id="download" class="primary" type="button">Descargar .json</button>
+        <button id="copy" type="button">Copiar JSON</button>
+        <button id="importButton" type="button">Abrir .json</button>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="muted">Guarda el archivo en <code>plugins/BigMenus/menus/</code> y ejecuta <code>/bmenu reload</code>.</p>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const VANILLA = (
+      "apple baked_potato beef beetroot beetroot_soup blaze_powder blaze_rod bone " +
+      "book bow bread bucket cake carrot carrot_on_a_stick chainmail_boots chainmail_chestplate " +
+      "chainmail_helmet chainmail_leggings chest_minecart chorus_fruit clock coal cocoa_beans " +
+      "cod compass cooked_beef cooked_chicken cooked_cod cooked_mutton cooked_porkchop " +
+      "cooked_rabbit cooked_salmon cookie copper_ingot crossbow diamond diamond_axe diamond_boots " +
+      "diamond_chestplate diamond_helmet diamond_hoe diamond_leggings diamond_pickaxe diamond_shovel " +
+      "diamond_sword dried_kelp egg elytra emerald ender_eye ender_pearl experience_bottle feather " +
+      "fermented_spider_eye fire_charge flint flint_and_steel ghast_tear glass_bottle glowstone_dust " +
+      "gold_ingot golden_apple golden_axe golden_boots golden_carrot golden_chestplate golden_helmet " +
+      "golden_hoe golden_leggings golden_pickaxe golden_shovel golden_sword gunpowder heart_of_the_sea " +
+      "honey_bottle iron_axe iron_boots iron_chestplate iron_helmet iron_hoe iron_ingot iron_leggings " +
+      "iron_nugget iron_pickaxe iron_shovel iron_sword knowledge_book lapis_lazuli lava_bucket lead " +
+      "leather leather_boots leather_chestplate leather_helmet leather_leggings lingering_potion " +
+      "magma_cream map melon_slice milk_bucket minecart mushroom_stew name_tag nautilus_shell nether_brick " +
+      "nether_star netherite_axe netherite_boots netherite_chestplate netherite_helmet netherite_hoe " +
+      "netherite_ingot netherite_leggings netherite_pickaxe netherite_scrap netherite_shovel " +
+      "netherite_sword painting paper phantom_membrane poisonous_potato potato potion prismarine_crystals " +
+      "prismarine_shard pumpkin_pie rabbit rabbit_foot rabbit_hide rabbit_stew raw_copper raw_gold " +
+      "raw_iron redstone repeater rotten_flesh saddle salmon shears shield shulker_shell slime_ball " +
+      "snowball spectral_arrow spider_eye splash_potion spyglass stick stone_axe stone_hoe stone_pickaxe " +
+      "stone_shovel stone_sword string sugar suspicious_stew sweet_berries trident tropical_fish " +
+      "turtle_helmet wheat wheat_seeds wooden_axe wooden_hoe wooden_pickaxe wooden_shovel wooden_sword " +
+      "writable_book written_book"
+    ).split(/\s+/);
+    const vanillaTexture = material => {
+      const id = (material || "").trim().toLowerCase();
+      const special = {
+        clock: "item/clock_00",
+        compass: "item/compass_00",
+        crossbow: "item/crossbow_standby",
+        shield: "entity/shield_base"
+      };
+      const texture = special[id] || `item/${encodeURIComponent(id)}`;
+      return id ? `https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/${texture}.png` : "";
+    };
+    const state = { items: new Map(), slot: 0, customTextures: new Map() };
+    const $ = id => document.getElementById(id);
+    const materialList = $("materials");
+    for (const id of VANILLA) {
+      const option = document.createElement("option");
+      option.value = id.toUpperCase();
+      materialList.append(option);
     }
-}
-
-function newCanvas() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#8b8b8b';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    drawSlotGuides();
-    setStatus('Nuevo lienzo creado.');
-}
-
-function drawSlotGuides() {
-    if (!showGrid) return;
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,0,0.35)';
-    ctx.lineWidth = 1;
-    for (let row = 0; row < 6; row++) {
-        for (let col = 0; col < 9; col++) {
-            const x = SLOT_START_X + col * SLOT_SIZE;
-            const y = SLOT_START_Y + row * SLOT_SIZE;
-            ctx.strokeRect(x, y, 16, 16);
+    function setStatus(message) { $("status").textContent = message; }
+    function currentBackground() {
+      return $("customBackground").value.trim() || $("background").value;
+    }
+    function itemIcon(item) {
+      if (item && item.model && state.customTextures.has(item.model)) return state.customTextures.get(item.model);
+      return vanillaTexture(item ? item.material : "");
+    }
+    function renderCatalog(filter = "") {
+      const catalog = $("catalog");
+      catalog.replaceChildren();
+      const matches = VANILLA.filter(id => id.includes(filter.trim().toLowerCase()));
+      for (const id of matches) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "texture";
+        button.title = id.toUpperCase();
+        const image = document.createElement("img");
+        image.alt = "";
+        image.loading = "lazy";
+        image.src = vanillaTexture(id);
+        image.onerror = () => { image.hidden = true; };
+        const label = document.createElement("span");
+        label.textContent = id;
+        button.append(image, label);
+        button.addEventListener("click", () => {
+          $("material").value = id.toUpperCase();
+          $("itemName").value = "";
+          $("amount").value = "1";
+          $("model").value = "";
+          $("lore").value = "";
+          $("glow").checked = false;
+          updateItemPreview();
+          setStatus(`${id.toUpperCase()} listo para la casilla ${state.slot + 1}. Pulsa “Guardar item”.`);
+        });
+        catalog.append(button);
+      }
+      for (const [model, src] of state.customTextures) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "texture";
+        button.title = model;
+        const image = document.createElement("img");
+        image.alt = "";
+        image.src = src;
+        const label = document.createElement("span");
+        label.textContent = model.split(":").pop();
+        button.append(image, label);
+        button.addEventListener("click", () => {
+          $("material").value = "PAPER";
+          $("model").value = model;
+          $("itemName").value = model.split(":").pop().replaceAll("_", " ");
+          updateItemPreview();
+          setStatus(`Textura propia ${model} lista. Pulsa “Guardar item”.`);
+        });
+        catalog.append(button);
+      }
+    }
+    function renderChest() {
+      const chest = $("chest");
+      const count = Number($("menuRows").value) * 9;
+      $("slotCount").textContent = count;
+      if (state.slot >= count) state.slot = count - 1;
+      chest.replaceChildren();
+      for (let slot = 0; slot < count; slot++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `slot${slot === state.slot ? " selected" : ""}`;
+        button.title = `Casilla ${slot + 1}`;
+        const item = state.items.get(slot);
+        if (item) {
+          const image = document.createElement("img");
+          image.alt = item.material;
+          image.src = itemIcon(item);
+          image.onerror = () => { image.hidden = true; };
+          button.append(image);
+          if (item.amount > 1) {
+            const amount = document.createElement("span");
+            amount.className = "amount";
+            amount.textContent = item.amount;
+            button.append(amount);
+          }
+        } else {
+          const empty = document.createElement("span");
+          empty.className = "empty";
+          empty.textContent = slot + 1;
+          button.append(empty);
         }
+        button.addEventListener("click", () => selectSlot(slot));
+        chest.append(button);
+      }
+      $("selectedNumber").textContent = state.slot + 1;
     }
-    ctx.restore();
-}
-
-function toggleGrid() {
-    showGrid = !showGrid;
-    redraw();
-    setStatus('Slots ' + (showGrid ? 'visibles' : 'ocultos'));
-}
-
-async function loadVanilla() {
-    setStatus('Cargando vanilla...');
-    try {
-        const img = await loadImage('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/gui/container/generic_54.png');
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, 176, 222);
-        drawSlotGuides();
-        setStatus('Chest vanilla cargado.');
-    } catch (e) {
-        setStatus('Error al cargar vanilla. Usa Nuevo lienzo.');
+    function selectSlot(slot) {
+      state.slot = slot;
+      const item = state.items.get(slot);
+      $("material").value = item ? item.material : "STONE";
+      $("itemName").value = item && item.name ? item.name : "";
+      $("amount").value = item ? item.amount : "1";
+      $("model").value = item && item.model ? item.model : "";
+      $("lore").value = item && item.lore ? item.lore.join("\n") : "";
+      $("glow").checked = Boolean(item && item.glow);
+      renderChest();
+      updateItemPreview();
     }
-}
-
-function uploadImage(input) {
-    const file = input.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-        const img = new Image();
-        img.onload = () => {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            drawSlotGuides();
-            setStatus('Imagen cargada.');
-        };
-        img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-}
-
-function loadImage(src) {
-    return new Promise((res, rej) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => res(img);
-        img.onerror = rej;
-        img.src = src;
+    function updateItemPreview() {
+      const draft = { material: $("material").value, model: $("model").value.trim() };
+      $("itemPreview").src = itemIcon(draft);
+      $("itemPreview").onerror = () => { $("itemPreview").removeAttribute("src"); };
+    }
+    function readDraft() {
+      const material = $("material").value.trim().toUpperCase();
+      const amount = Number($("amount").value);
+      if (!/^[A-Z0-9_]+$/.test(material)) throw new Error("Escribe un material válido, por ejemplo DIAMOND.");
+      if (!Number.isInteger(amount) || amount < 1 || amount > 64) throw new Error("La cantidad debe estar entre 1 y 64.");
+      const item = { slot: state.slot, material, amount };
+      const previous = state.items.get(state.slot);
+      if (previous && Array.isArray(previous.actions)) item.actions = previous.actions;
+      const name = $("itemName").value.trim();
+      const model = $("model").value.trim();
+      const lore = $("lore").value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+      if (name) item.name = name;
+      if (model) {
+        if (!/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(model)) throw new Error("El modelo debe tener formato namespace:item.");
+        item.model = model;
+      }
+      if (lore.length) item.lore = lore;
+      if ($("glow").checked) item.glow = true;
+      return item;
+    }
+    function menuJson() {
+      const rows = Number($("menuRows").value);
+      const items = [...state.items.entries()]
+        .filter(([slot]) => slot < rows * 9)
+        .sort(([a], [b]) => a - b)
+        .map(([, item]) => item);
+      return {
+        title: $("menuTitle").value,
+        rows,
+        background: currentBackground(),
+        title_x: Number($("titleX").value) || 0,
+        items
+      };
+    }
+    function refreshJson() {
+      $("jsonOutput").textContent = JSON.stringify(menuJson(), null, 2);
+    }
+    $("saveItem").addEventListener("click", () => {
+      try {
+        state.items.set(state.slot, readDraft());
+        renderChest();
+        refreshJson();
+        setStatus(`Item guardado en la casilla ${state.slot + 1}.`);
+      } catch (error) { setStatus(error.message); }
     });
-}
-
-function getPos(e) {
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    return {
-        x: Math.floor((e.clientX - rect.left) * scaleX),
-        y: Math.floor((e.clientY - rect.top) * scaleY)
-    };
-}
-
-canvas.addEventListener('mousedown', e => {
-    drawing = true;
-    const p = getPos(e);
-    handleTool(p.x, p.y, true);
-});
-
-canvas.addEventListener('mousemove', e => {
-    if (!drawing) return;
-    const p = getPos(e);
-    handleTool(p.x, p.y, false);
-});
-
-canvas.addEventListener('mouseup', () => drawing = false);
-canvas.addEventListener('mouseleave', () => drawing = false);
-
-function handleTool(x, y, isClick) {
-    if (tool === 'pencil') {
-        ctx.fillStyle = color;
-        ctx.fillRect(x - Math.floor(brushSize/2), y - Math.floor(brushSize/2), brushSize, brushSize);
-    } else if (tool === 'eraser') {
-        ctx.clearRect(x - Math.floor(brushSize/2), y - Math.floor(brushSize/2), brushSize, brushSize);
-    } else if (tool === 'picker') {
-        const data = ctx.getImageData(x, y, 1, 1).data;
-        const hex = '#' + [data[0],data[1],data[2]].map(v => v.toString(16).padStart(2,'0')).join('');
-        setColor(hex);
-        setStatus('Color cogido: ' + hex);
-    } else if (tool === 'fill' && isClick) {
-        floodFill(x, y);
-    } else if (tool === 'place' && selectedItem && isClick) {
-        placeItemAt(x, y);
-    }
-}
-
-function floodFill(startX, startY) {
-    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const data = imgData.data;
-    const target = getPixel(data, startX, startY);
-    const fill = hexToRgb(color);
-    if (colorsMatch(target, fill)) return;
-
-    const stack = [[startX, startY]];
-    const visited = new Set();
-
-    while (stack.length) {
-        const [x, y] = stack.pop();
-        if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) continue;
-        const key = y * canvas.width + x;
-        if (visited.has(key)) continue;
-        visited.add(key);
-
-        const current = getPixel(data, x, y);
-        if (!colorsMatch(current, target)) continue;
-
-        setPixel(data, x, y, fill);
-        stack.push([x+1,y],[x-1,y],[x,y+1],[x,y-1]);
-    }
-    ctx.putImageData(imgData, 0, 0);
-}
-
-function getPixel(data, x, y) {
-    const i = (y * canvas.width + x) * 4;
-    return [data[i], data[i+1], data[i+2], data[i+3]];
-}
-function setPixel(data, x, y, rgb) {
-    const i = (y * canvas.width + x) * 4;
-    data[i] = rgb[0]; data[i+1] = rgb[1]; data[i+2] = rgb[2]; data[i+3] = 255;
-}
-function colorsMatch(a, b) {
-    return Math.abs(a[0]-b[0]) < 10 && Math.abs(a[1]-b[1]) < 10 && Math.abs(a[2]-b[2]) < 10;
-}
-function hexToRgb(hex) {
-    const n = parseInt(hex.slice(1), 16);
-    return [(n>>16)&255, (n>>8)&255, n&255];
-}
-
-// Items
-const ITEMS = ['diamond','emerald','gold_ingot','iron_ingot','netherite_ingot','diamond_sword','bow','ender_pearl','chest','compass','book','golden_apple','barrier'];
-
-async function loadItems() {
-    const grid = document.getElementById('itemGrid');
-    grid.innerHTML = '';
-    for (const name of ITEMS) {
-        const img = document.createElement('img');
-        img.title = name;
-        img.alt = name;
-        img.src = `https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/${name}.png`;
-        img.onclick = () => {
-            document.querySelectorAll('#itemGrid img').forEach(i => i.classList.remove('selected'));
-            img.classList.add('selected');
-            selectedItem = name;
-            setTool('place');
-            setStatus('Item: ' + name);
-        };
-        grid.appendChild(img);
-    }
-}
-
-function filterItems() {
-    const q = document.getElementById('itemSearch').value.toLowerCase();
-    document.querySelectorAll('#itemGrid img').forEach(img => {
-        img.style.display = img.alt.includes(q) ? '' : 'none';
+    $("removeItem").addEventListener("click", () => {
+      state.items.delete(state.slot);
+      renderChest();
+      refreshJson();
+      setStatus(`Casilla ${state.slot + 1} vacía.`);
     });
-}
-
-async function placeItemAt(x, y) {
-    if (!selectedItem) return;
-    // Snap to nearest slot
-    const col = Math.round((x - SLOT_START_X) / SLOT_SIZE);
-    const row = Math.round((y - SLOT_START_Y) / SLOT_SIZE);
-    if (col < 0 || col > 8 || row < 0 || row > 5) return;
-
-    const sx = SLOT_START_X + col * SLOT_SIZE;
-    const sy = SLOT_START_Y + row * SLOT_SIZE;
-
-    try {
-        const img = await loadImage(`https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/${selectedItem}.png`);
-        ctx.drawImage(img, sx, sy, 16, 16);
-        setStatus(`Item colocado en slot ${row*9 + col}`);
-    } catch (e) {}
-}
-
-function startCustomItem() {
-    // Create a small 16x16 editing area (for simplicity we use the main canvas zoomed conceptually)
-    setStatus('Modo item: dibuja un item 16x16 en cualquier zona. Luego exporta.');
-    customItemMode = true;
-}
-
-function exportCustomItem() {
-    // Export current canvas as 16x16 item (user should draw in top-left or we crop)
-    const temp = document.createElement('canvas');
-    temp.width = 16;
-    temp.height = 16;
-    const tctx = temp.getContext('2d');
-    tctx.imageSmoothingEnabled = false;
-    tctx.drawImage(canvas, 0, 0, 16, 16, 0, 0, 16, 16);
-    const a = document.createElement('a');
-    a.download = 'custom_item.png';
-    a.href = temp.toDataURL('image/png');
-    a.click();
-    setStatus('Item 16x16 exportado.');
-}
-
-function downloadPNG() {
-    const a = document.createElement('a');
-    a.download = 'bigmenus-inventory.png';
-    a.href = canvas.toDataURL('image/png');
-    a.click();
-    setStatus('PNG descargado.');
-}
-
-function downloadWithGrid() {
-    const was = showGrid;
-    showGrid = true;
-    drawSlotGuides();
-    downloadPNG();
-    if (!was) {
-        // redraw without if needed - simplified
+    $("menuRows").addEventListener("change", () => {
+      const max = Number($("menuRows").value) * 9;
+      for (const slot of state.items.keys()) if (slot >= max) state.items.delete(slot);
+      renderChest();
+      refreshJson();
+    });
+    for (const id of ["menuName", "menuTitle", "background", "customBackground", "titleX"]) {
+      $(id).addEventListener("input", refreshJson);
+      $(id).addEventListener("change", refreshJson);
     }
-}
-
-function redraw() {
-    // For grid toggle we just redraw guides on top (simple approach)
-    // In a real editor we'd keep layers. This is a simplified version.
-}
-
-// Init
-renderPalette();
-loadItems();
-newCanvas();
-
-// Zoom visual (CSS)
-canvas.style.width = (176 * 4) + 'px';
-canvas.style.height = (222 * 4) + 'px';
-</script>
+    $("catalogSearch").addEventListener("input", event => renderCatalog(event.target.value));
+    $("material").addEventListener("input", updateItemPreview);
+    $("model").addEventListener("input", updateItemPreview);
+    $("customTexture").addEventListener("change", event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (file.type !== "image/png") { setStatus("Elige una imagen PNG."); return; }
+      const model = prompt("ID del modelo del resource pack (namespace:item)", "bigmenus:" + file.name.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9_./-]/g, "_"));
+      if (!model) return;
+      if (!/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(model)) { setStatus("ID inválido: usa namespace:item."); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.customTextures.set(model, reader.result);
+        renderCatalog($("catalogSearch").value);
+        $("material").value = "PAPER";
+        $("model").value = model;
+        $("itemName").value = file.name.replace(/\.[^.]+$/, "").replaceAll("_", " ");
+        updateItemPreview();
+        setStatus("Textura cargada para vista previa. El modelo correspondiente debe existir en el resource pack.");
+      };
+      reader.onerror = () => setStatus("No se pudo leer la imagen.");
+      reader.readAsDataURL(file);
+    });
+    $("download").addEventListener("click", () => {
+      const base = $("menuName").value.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "");
+      if (!base) { setStatus("Escribe un nombre de archivo válido."); return; }
+      const blob = new Blob([JSON.stringify(menuJson(), null, 2) + "\n"], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${base}.json`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+      setStatus(`Descargado ${base}.json`);
+    });
+    $("copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("jsonOutput").textContent);
+        setStatus("JSON copiado.");
+      } catch { setStatus("No se pudo copiar. Descarga el archivo .json."); }
+    });
+    $("importButton").addEventListener("click", () => $("importFile").click());
+    $("importFile").addEventListener("change", async event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const json = JSON.parse(await file.text());
+        if (!json || !Number.isInteger(json.rows) || json.rows < 1 || json.rows > 6) throw new Error("El JSON debe tener rows entre 1 y 6.");
+        $("menuName").value = file.name.replace(/\.json$/i, "");
+        $("menuTitle").value = typeof json.title === "string" ? json.title : "Menu";
+        $("menuRows").value = String(json.rows);
+        $("titleX").value = Number.isFinite(json.title_x) ? json.title_x : 0;
+        $("customBackground").value = "";
+        const known = [...$("background").options].some(option => option.value === json.background);
+        $("background").value = known ? json.background : "generic_" + json.rows;
+        if (json.background && !known) $("customBackground").value = json.background;
+        state.items.clear();
+        for (const item of Array.isArray(json.items) ? json.items : []) {
+          if (Number.isInteger(item.slot) && item.slot >= 0 && item.slot < json.rows * 9 &&
+              typeof item.material === "string") {
+            const clean = { ...item };
+            state.items.set(item.slot, clean);
+          }
+        }
+        selectSlot(0);
+        refreshJson();
+        setStatus("Menú JSON cargado.");
+      } catch (error) { setStatus(`No se pudo abrir el JSON: ${error.message}`); }
+      event.target.value = "";
+    });
+    renderCatalog();
+    renderChest();
+    updateItemPreview();
+    refreshJson();
+  </script>
 </body>
 </html>
