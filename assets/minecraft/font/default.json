@@ -2,11 +2,14 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "minecraft:gui/container/bigmenus_54_gui.png",
+      "file": "minecraft:gui/container/bigmenus_font.png",
       "ascent": 13,
       "height": 256,
       "chars": [
-        "\uf801"
+        "\uf801\uf831\uf832\uf833",
+        "\uf834\uf835\uf836\uf841",
+        "\uf842\uf843\uf844\uf845",
+        "\uf846\u0000\u0000\u0000"
       ]
     },
     {

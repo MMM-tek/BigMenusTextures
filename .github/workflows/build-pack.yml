@@ -8,6 +8,7 @@ on:
       - 'BigMenus/**'
       - 'pack.mcmeta'
       - 'assets/**'
+      - 'tools/**'
       - '.github/workflows/build-pack.yml'
   workflow_dispatch:
 
@@ -36,10 +37,11 @@ jobs:
           fi
 
           GUI=pack/assets/minecraft/textures/gui/container
-          # Normal chests use our image directly as the vanilla chest texture (no font needed)
-          cp BigMenus/bigmenus_generic_54_gui.png $GUI/generic_54.png
-          # BigMenus menus
-          cp BigMenus/bigmenus_54_gui.png $GUI/
+          # Vanilla chest texture is transparent: the plugin draws our images through the font
+          cp BigMenus/generic_54_gui.png $GUI/generic_54.png
+          # One image with every glyph: menu, chests of 1-6 rows and slot covers
+          pip install --quiet pillow
+          python3 tools/build_font_image.py $GUI/bigmenus_font.png
 
           # nop texture — covers slots
           if [ -f BigMenus/bigmenus_nop.png ]; then
