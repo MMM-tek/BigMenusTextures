@@ -17,7 +17,7 @@
       "type": "bitmap",
       "file": "minecraft:gui/container/toasts_font.png",
       "ascent": 13,
-      "height": 256,
+      "height": 18,
       "chars": [
         "\uf850\uf851\uf852",
         "\uf853\uf854\uf855",
