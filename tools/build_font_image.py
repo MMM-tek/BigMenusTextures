@@ -1,5 +1,5 @@
 
-import sys
+from pathlib import Path
 from PIL import Image
 
 def load(name):
@@ -7,6 +7,9 @@ def load(name):
 
 def cell():
     return Image.new("RGBA", (256, 256))
+
+output = Path("assets/minecraft/textures/gui/container")
+output.mkdir(parents=True, exist_ok=True)
 
 menu = cell()
 menu.paste(load("bigmenus_54_gui").crop((0, 0, 176, 222)), (0, 0))
@@ -26,14 +29,20 @@ for row in range(6):
     img.paste(nop, (0, 17 + 18 * row))
     cells.append(img)
 
-for i in range(1, 10):
-    img = cell()
-    toast = load(f"toast_{i}")
-    img.paste(toast, (0, 0))
-    cells.append(img)
-
 atlas = Image.new("RGBA", (1024, 1024))
 for i, img in enumerate(cells):
     atlas.paste(img, (i % 4 * 256, i // 4 * 256))
 
-atlas.save(sys.argv[1])
+atlas.save(output / "bigmenus_font.png")
+
+toasts = Image.new("RGBA", (54, 54))
+
+for i in range(1, 10):
+    toast = load(f"toast_{i}")
+    if toast.size != (18, 18):
+        raise ValueError(f"toast_{i}.png debe medir 18x18")
+    x = ((i - 1) % 3) * 18
+    y = ((i - 1) // 3) * 18
+    toasts.paste(toast, (x, y))
+
+toasts.save(output / "toasts_font.png")
