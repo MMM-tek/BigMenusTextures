@@ -36,12 +36,9 @@ jobs:
           fi
 
           GUI=pack/assets/minecraft/textures/gui/container
-          # Vanilla chest texture is transparent: the plugin draws our images through the font
-          cp BigMenus/generic_54_gui.png $GUI/generic_54.png
+          # TEST: generic images and transparent chest disabled to find the load error
           # BigMenus menus
           cp BigMenus/bigmenus_54_gui.png $GUI/
-          # Any other chest, 1 to 6 rows
-          cp BigMenus/bigmenus_generic_[1-6].png $GUI/
 
           # nop texture — covers slots
           if [ -f BigMenus/bigmenus_nop.png ]; then
