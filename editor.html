@@ -263,7 +263,7 @@
     ).split(/\s+/);
     const vanillaTexture = material => {
       const id = (material || "").trim().toLowerCase();
-      return id ? `https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/${encodeURIComponent(id)}.png` : "";
+      return id ? `https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/${encodeURIComponent(id)}.png` : "";
     };
     const state = { items: new Map(), slot: 0, customTextures: new Map() };
     const $ = id => document.getElementById(id);
@@ -292,6 +292,7 @@
         button.title = id.toUpperCase();
         const image = document.createElement("img");
         image.alt = "";
+        image.loading = "lazy";
         image.src = vanillaTexture(id);
         image.onerror = () => { image.hidden = true; };
         const label = document.createElement("span");
@@ -449,7 +450,7 @@
     $("customTexture").addEventListener("change", event => {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      if (!file.type.startsWith("image/")) { setStatus("Elige un archivo de imagen."); return; }
+      if (file.type !== "image/png") { setStatus("Elige una imagen PNG."); return; }
       const model = prompt("ID del modelo del resource pack (namespace:item)", "bigmenus:" + file.name.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9_./-]/g, "_"));
       if (!model) return;
       if (!/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(model)) { setStatus("ID inválido: usa namespace:item."); return; }
