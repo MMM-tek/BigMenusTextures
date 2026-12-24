@@ -1,3 +1,4 @@
+
 {
   "providers": [
     {
@@ -10,6 +11,17 @@
         "\uf834\uf835\uf836\uf841",
         "\uf842\uf843\uf844\uf845",
         "\uf846\u0000\u0000\u0000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/toasts_font.png",
+      "ascent": 13,
+      "height": 256,
+      "chars": [
+        "\uf850\uf851\uf852",
+        "\uf853\uf854\uf855",
+        "\uf856\uf857\uf858"
       ]
     },
     {
