@@ -2,16 +2,32 @@
   "providers": [
     {
       "type": "bitmap",
-      "file": "minecraft:gui/container/bigmenus_54_gui.png",
-      "ascent": -13,
-      "height": 222,
-      "chars": ["\uF801"]
+      "file": "minecraft:gui/container/bigmenus_generic_54_gui.png",
+      "ascent": 13,
+      "height": 256,
+      "chars": [
+        "\uf801"
+      ]
     },
     {
       "type": "space",
       "advances": {
-        "\uF802": -8,
-        "\uF803": -176
+        "\uf810": -1,
+        "\uf820": 1,
+        "\uf811": -2,
+        "\uf821": 2,
+        "\uf812": -4,
+        "\uf822": 4,
+        "\uf813": -8,
+        "\uf823": 8,
+        "\uf814": -16,
+        "\uf824": 16,
+        "\uf815": -32,
+        "\uf825": 32,
+        "\uf816": -64,
+        "\uf826": 64,
+        "\uf817": -128,
+        "\uf827": 128
       }
     }
   ]

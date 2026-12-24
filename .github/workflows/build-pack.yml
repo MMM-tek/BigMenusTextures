@@ -25,9 +25,7 @@ jobs:
       - name: Prepare resource pack structure
         run: |
           mkdir -p pack/assets/minecraft/textures/gui/container
-          mkdir -p pack/assets/minecraft/textures/item
-          mkdir -p pack/assets/minecraft/font
-          mkdir -p pack/assets/minecraft/models/item
+          mkdir -p pack/assets/bigmenus/textures/item
 
           # Copy pack.mcmeta
           cp pack.mcmeta pack/
@@ -42,13 +40,13 @@ jobs:
           # The custom BigMenus GUI is only shown via Unicode font overlay.
 
           # Custom GUI background (used only via Unicode / font method)
-          if [ -f BigMenus/bigmenus_54_gui.png ]; then
-            cp BigMenus/bigmenus_54_gui.png pack/assets/minecraft/textures/gui/container/bigmenus_54_gui.png
+          if [ -f BigMenus/bigmenus_generic_54_gui.png ]; then
+            cp BigMenus/bigmenus_generic_54_gui.png pack/assets/minecraft/textures/gui/container/bigmenus_generic_54_gui.png
           fi
 
           # nop texture — covers slots
           if [ -f BigMenus/bigmenus_nop.png ]; then
-            cp BigMenus/bigmenus_nop.png pack/assets/minecraft/textures/item/bm_nop.png
+            cp BigMenus/bigmenus_nop.png pack/assets/bigmenus/textures/item/nop.png
           fi
 
           echo "Pack structure prepared:"
@@ -56,6 +54,8 @@ jobs:
 
       - name: Create ZIP
         run: |
+          # zip appends to an existing archive, so start from scratch
+          rm -f BigMenusTextures.zip
           cd pack
           zip -r ../BigMenusTextures.zip .
           ls -lh ../BigMenusTextures.zip
