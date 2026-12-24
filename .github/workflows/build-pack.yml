@@ -25,9 +25,7 @@ jobs:
       - name: Prepare resource pack structure
         run: |
           mkdir -p pack/assets/minecraft/textures/gui/container
-          mkdir -p pack/assets/minecraft/textures/item
-          mkdir -p pack/assets/minecraft/font
-          mkdir -p pack/assets/minecraft/models/item
+          mkdir -p pack/assets/bigmenus/textures/item
 
           # Copy pack.mcmeta
           cp pack.mcmeta pack/
@@ -37,18 +35,17 @@ jobs:
             cp -r assets/* pack/assets/ 2>/dev/null || true
           fi
 
-          # IMPORTANT: Do NOT replace generic_54.png
-          # Normal chests should use the vanilla texture.
-          # The custom BigMenus GUI is only shown via Unicode font overlay.
-
-          # Custom GUI background (used only via Unicode / font method)
-          if [ -f BigMenus/bigmenus_54_gui.png ]; then
-            cp BigMenus/bigmenus_54_gui.png pack/assets/minecraft/textures/gui/container/bigmenus_54_gui.png
-          fi
+          GUI=pack/assets/minecraft/textures/gui/container
+          # Vanilla chest texture is transparent: the plugin draws our images through the font
+          cp BigMenus/generic_54_gui.png $GUI/generic_54.png
+          # BigMenus menus
+          cp BigMenus/bigmenus_54_gui.png $GUI/
+          # Any other chest, 1 to 6 rows
+          cp BigMenus/bigmenus_generic_[1-6].png $GUI/
 
           # nop texture — covers slots
           if [ -f BigMenus/bigmenus_nop.png ]; then
-            cp BigMenus/bigmenus_nop.png pack/assets/minecraft/textures/item/bm_nop.png
+            cp BigMenus/bigmenus_nop.png pack/assets/bigmenus/textures/item/nop.png
           fi
 
           echo "Pack structure prepared:"
@@ -56,6 +53,8 @@ jobs:
 
       - name: Create ZIP
         run: |
+          # zip appends to an existing archive, so start from scratch
+          rm -f BigMenusTextures.zip
           cd pack
           zip -r ../BigMenusTextures.zip .
           ls -lh ../BigMenusTextures.zip
