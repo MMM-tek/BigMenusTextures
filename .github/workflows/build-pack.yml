@@ -42,6 +42,7 @@ jobs:
           # One image with every glyph: menu, chests of 1-6 rows and slot covers
           pip install --quiet pillow
           python3 tools/build_font_image.py $GUI/bigmenus_font.png
+          # Generate the toast glyph atlas alongside the menu font atlas
 
           # nop texture — covers slots
           if [ -f BigMenus/bigmenus_nop.png ]; then
