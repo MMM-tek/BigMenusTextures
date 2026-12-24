@@ -45,6 +45,9 @@ jobs:
           # Any other chest, 1 to 6 rows
           cp BigMenus/bigmenus_generic_[1-6].png pack/assets/minecraft/textures/gui/container/
 
+          # Slot cover drawn through the font, one character per row
+          cp BigMenus/bigmenus_cover.png pack/assets/minecraft/textures/gui/container/
+
           # nop texture — covers slots
           if [ -f BigMenus/bigmenus_nop.png ]; then
             cp BigMenus/bigmenus_nop.png pack/assets/bigmenus/textures/item/nop.png
