@@ -163,7 +163,7 @@
 </head>
 <body>
   <header>
-    <h1>Big Menus · Editor JSON</h1>
+    <h1 data-i18n="editorTitle">Big Menus · Editor de menús</h1>
     <label><span data-i18n="file">Archivo</span>
       <input id="menuName" value="mi_menu" maxlength="48">
     </label>
@@ -245,6 +245,7 @@
           <textarea id="lore" placeholder="&amp;7Descripción" data-i18n-placeholder="lorePlaceholder"></textarea>
         </label>
         <label class="check"><input id="glow" type="checkbox"> <span data-i18n="glow">Brillo de encantamiento</span></label>
+        <label class="check"><input id="hideTooltip" type="checkbox"> <span data-i18n="hideTooltip">Ocultar tooltip</span></label>
         <div class="item-tools">
           <img id="itemPreview" alt="Vista previa del item">
           <button id="saveItem" type="button" data-i18n="saveItem">Guardar item</button>
@@ -252,6 +253,9 @@
         </div>
         <label class="field"><span data-i18n="titleOffset">Desplazamiento del título (píxeles)</span>
           <input id="titleX" type="number" min="-500" max="500" value="0">
+        </label>
+        <label class="field"><span data-i18n="openSound">Sonido al abrir (opcional)</span>
+          <input id="openSound" placeholder="minecraft:ui.button.click" data-i18n-placeholder="openSoundPlaceholder">
         </label>
       </div>
       <div class="subpanel">
@@ -332,6 +336,7 @@
     const $ = id => document.getElementById(id);
     const I18N = {
       es: {
+        editorTitle: "Big Menus · Editor de menús",
         file: "Archivo", menuTitle: "Título del menú", rows: "Filas", background: "Fondo",
         customBackground: "Fondo propio (opcional)", language: "Idioma", textures: "Texturas vanilla",
         customTexture: "Texturas propias", customNote: "Sube PNG para usarlos como vista previa. Asigna un modelo de tu resource pack; la imagen no se incrusta en el JSON.",
@@ -343,7 +348,9 @@
         itemNamePlaceholder: "&aPulsa aquí", amount: "Cantidad", model: "Modelo del resource pack",
         modelPlaceholder: "mi_pack:mi_item", lore: "Lore (una línea por renglón)",
         lorePlaceholder: "&7Descripción", glow: "Brillo de encantamiento", saveItem: "Guardar item",
-        removeItem: "Quitar item", titleOffset: "Desplazamiento horizontal del título (px)",
+        removeItem: "Quitar item", hideTooltip: "Ocultar tooltip",
+        titleOffset: "Desplazamiento horizontal del título (px)", openSound: "Sonido al abrir (opcional)",
+        openSoundPlaceholder: "minecraft:ui.button.click",
         actions: "Acciones al pulsar", actionType: "Tipo de acción", actionValue: "Valor",
         add: "Añadir", fillItem: "Relleno y opciones", fillNote: "Rellena solo casillas vacías. Selecciona NOP para un panel sin tooltip (modelo bigmenus:nop).",
         useFill: "Usar item actual como relleno", clearFill: "Quitar relleno",
@@ -366,6 +373,7 @@
         nopReady: "NOP listo: no se verá item y se usará el modelo bigmenus:nop."
       },
       en: {
+        editorTitle: "Big Menus · Menu editor",
         file: "File name", menuTitle: "Menu title", rows: "Rows", background: "Background",
         customBackground: "Custom background (optional)", language: "Language", textures: "Vanilla textures",
         customTexture: "Custom textures", customNote: "Upload PNGs for preview. Set a model from your resource pack; the image is not embedded in the JSON.",
@@ -377,7 +385,9 @@
         itemNamePlaceholder: "&aClick here", amount: "Amount", model: "Resource-pack model",
         modelPlaceholder: "my_pack:my_item", lore: "Lore (one line per row)",
         lorePlaceholder: "&7Description", glow: "Enchantment glint", saveItem: "Save item",
-        removeItem: "Remove item", titleOffset: "Title horizontal offset (px)",
+        removeItem: "Remove item", hideTooltip: "Hide tooltip",
+        titleOffset: "Title horizontal offset (px)", openSound: "Open sound (optional)",
+        openSoundPlaceholder: "minecraft:ui.button.click",
         actions: "Click actions", actionType: "Action type", actionValue: "Value",
         add: "Add", fillItem: "Fill and options", fillNote: "Fills empty slots only. Choose NOP for a panel without a tooltip (model bigmenus:nop).",
         useFill: "Use current item as fill", clearFill: "Clear fill",
@@ -412,9 +422,11 @@
         const value = I18N[language][element.dataset.i18nPlaceholder];
         if (value) element.placeholder = value;
       });
+      document.title = tr("editorTitle");
       $("chest").setAttribute("aria-label", tr("preview"));
       renderActionList();
       refreshJson();
+      setStatus(tr("selectTexture"));
     }
     const materialList = $("materials");
     for (const id of VANILLA) {
@@ -454,6 +466,7 @@
           $("model").value = "";
           $("lore").value = "";
           $("glow").checked = false;
+          $("hideTooltip").checked = false;
           updateItemPreview();
           setStatus(`${id.toUpperCase()} listo para la casilla ${state.slot + 1}. Pulsa “Guardar item”.`);
         });
@@ -540,6 +553,7 @@
       $("model").value = item && item.model ? item.model : "";
       $("lore").value = item && item.lore ? item.lore.join("\n") : "";
       $("glow").checked = Boolean(item && item.glow);
+      $("hideTooltip").checked = Boolean(item && item.hide_tooltip);
       state.actions.set(slot, item && Array.isArray(item.actions) ? item.actions.map(action => ({ ...action })) : []);
       renderChest();
       updateItemPreview();
@@ -574,6 +588,7 @@
       }
       if (lore.length) item.lore = lore;
       if ($("glow").checked) item.glow = true;
+      if ($("hideTooltip").checked) item.hide_tooltip = true;
       return item;
     }
     function menuJson() {
@@ -589,6 +604,8 @@
         title_x: Number($("titleX").value) || 0,
         items
       };
+      const openSound = $("openSound").value.trim();
+      if (openSound) menu.open_sound = openSound;
       const toasts = Object.fromEntries([...state.toasts.entries()]
         .filter(([slot]) => slot < rows * 9)
         .sort(([a], [b]) => a - b)
@@ -714,7 +731,7 @@
       renderChest();
       refreshJson();
     });
-    for (const id of ["menuName", "menuTitle", "background", "customBackground", "titleX"]) {
+    for (const id of ["menuName", "menuTitle", "background", "customBackground", "titleX", "openSound"]) {
       $(id).addEventListener("input", refreshJson);
       $(id).addEventListener("change", refreshJson);
     }
@@ -770,6 +787,7 @@
         $("menuTitle").value = typeof json.title === "string" ? json.title : "Menu";
         $("menuRows").value = String(json.rows);
         $("titleX").value = Number.isFinite(json.title_x) ? json.title_x : 0;
+        $("openSound").value = typeof json.open_sound === "string" ? json.open_sound : "";
         $("customBackground").value = "";
         const known = [...$("background").options].some(option => option.value === json.background);
         $("background").value = known ? json.background : "generic_" + json.rows;
