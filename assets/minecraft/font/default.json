@@ -10,6 +10,60 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/bigmenus_generic_1.png",
+      "ascent": 13,
+      "height": 256,
+      "chars": [
+        "\uf831"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/bigmenus_generic_2.png",
+      "ascent": 13,
+      "height": 256,
+      "chars": [
+        "\uf832"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/bigmenus_generic_3.png",
+      "ascent": 13,
+      "height": 256,
+      "chars": [
+        "\uf833"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/bigmenus_generic_4.png",
+      "ascent": 13,
+      "height": 256,
+      "chars": [
+        "\uf834"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/bigmenus_generic_5.png",
+      "ascent": 13,
+      "height": 256,
+      "chars": [
+        "\uf835"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/bigmenus_generic_6.png",
+      "ascent": 13,
+      "height": 256,
+      "chars": [
+        "\uf836"
+      ]
+    },
+    {
       "type": "space",
       "advances": {
         "\uf810": -1,
