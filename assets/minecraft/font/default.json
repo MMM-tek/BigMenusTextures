@@ -1,4 +1,3 @@
-
 {
   "providers": [
     {
@@ -21,7 +20,17 @@
       "chars": [
         "\uf850\uf851\uf852",
         "\uf853\uf854\uf855",
-        "\uf856\uf857\uf858"
+        "\uf856\uf857\uf858",
+        "\uf859\uf85a\uf85b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/text_font.png",
+      "ascent": 8,
+      "height": 18,
+      "chars": [
+        "\uf860\uf861\uf862\uf863\uf864\uf865\uf866\uf867\uf868\uf869\uf86a\uf86b\uf86c\uf86d\uf86e"
       ]
     },
     {
