@@ -1,6 +1,6 @@
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 def load(name):
     return Image.open(f"BigMenus/{name}.png").convert("RGBA")
@@ -49,22 +49,4 @@ for i, img in enumerate(cells):
     atlas.paste(img, (i % 8 * 256, i // 8 * 256))
 atlas.save(output)
 
-# Simple text glyphs (numbers 0-9 and some symbols) for custom text overlays
-chars = "0123456789+-xX$"
-# One 12x108 cell per character and row: the text is painted at the height of its row.
-text_atlas = Image.new("RGBA", (len(chars) * 12, 6 * 108))
-draw = ImageDraw.Draw(text_atlas)
-try:
-    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 12)
-except OSError:
-    font = ImageFont.load_default()
-
-for row in range(6):
-    for i, ch in enumerate(chars):
-        x, y = i * 12, row * 108 + row * 18
-        draw.text((x, y + 2), ch, fill=(255, 255, 255, 255), font=font)
-        # Invisible pixel: gives every character the same width (cursor advance 10).
-        text_atlas.putpixel((x + 8, y), (0, 0, 0, 1))
-
-text_atlas.save(output.with_name("text_font.png"))
 print("Generated font atlases")
