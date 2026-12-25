@@ -30,39 +30,41 @@ for row in range(6):
     img.paste(nop, (0, 17 + 18 * row))
     cells.append(img)
 
-atlas = Image.new("RGBA", (1024, 1024))
+# \uF850-\uF885: toast pieces 1-9, each one in the six rows. All share the menu atlas and its
+# ascent, so the row is set by where the piece is painted inside its cell.
+# The nop goes underneath so the slot square does not show through the rounded corners.
+for tile in range(1, 10):
+    toast = load(f"toast_{tile}")
+    if toast.size != (18, 18):
+        raise ValueError(f"toast_{tile}.png debe medir 18x18")
+    piece = nop.copy()
+    piece.alpha_composite(toast)
+    for row in range(6):
+        img = cell()
+        img.paste(piece, (0, 17 + 18 * row))
+        cells.append(img)
+
+atlas = Image.new("RGBA", (8 * 256, 9 * 256))
 for i, img in enumerate(cells):
-    atlas.paste(img, (i % 4 * 256, i // 4 * 256))
+    atlas.paste(img, (i % 8 * 256, i // 8 * 256))
 atlas.save(output)
 
-# Toast atlas (9 pieces) + nop row below
-toasts = Image.new("RGBA", (54, 72))
-for i in range(1, 10):
-    toast = load(f"toast_{i}")
-    if toast.size != (18, 18):
-        raise ValueError(f"toast_{i}.png debe medir 18x18")
-    x = ((i - 1) % 3) * 18
-    y = ((i - 1) // 3) * 18
-    toasts.paste(toast, (x, y))
-
-# Add nop row below the toasts
-nop_row = load("bigmenus_nop").resize((18, 18))
-for col in range(3):
-    toasts.paste(nop_row, (col * 18, 54))
-
-toasts.save(output.with_name("toasts_font.png"))
-
 # Simple text glyphs (numbers 0-9 and some symbols) for custom text overlays
-text_atlas = Image.new("RGBA", (180, 18))
+chars = "0123456789+-xX$"
+# One 12x108 cell per character and row: the text is painted at the height of its row.
+text_atlas = Image.new("RGBA", (len(chars) * 12, 6 * 108))
 draw = ImageDraw.Draw(text_atlas)
 try:
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 12)
-except:
+except OSError:
     font = ImageFont.load_default()
 
-chars = "0123456789+-xX$"
-for i, ch in enumerate(chars):
-    draw.text((i * 12 + 2, 2), ch, fill=(255, 255, 255, 255), font=font)
+for row in range(6):
+    for i, ch in enumerate(chars):
+        x, y = i * 12, row * 108 + row * 18
+        draw.text((x, y + 2), ch, fill=(255, 255, 255, 255), font=font)
+        # Invisible pixel: gives every character the same width (cursor advance 10).
+        text_atlas.putpixel((x + 8, y), (0, 0, 0, 1))
 
 text_atlas.save(output.with_name("text_font.png"))
 print("Generated font atlases")
