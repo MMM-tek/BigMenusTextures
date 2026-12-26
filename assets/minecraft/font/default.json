@@ -324,6 +324,249 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -4,
+      "chars": [
+        "\uf000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -8,
+      "chars": [
+        "\uf001"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -12,
+      "chars": [
+        "\uf002"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -16,
+      "chars": [
+        "\uf003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -20,
+      "chars": [
+        "\uf004"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -24,
+      "chars": [
+        "\uf005"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -28,
+      "chars": [
+        "\uf006"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -32,
+      "chars": [
+        "\uf007"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -36,
+      "chars": [
+        "\uf008"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -40,
+      "chars": [
+        "\uf009"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -44,
+      "chars": [
+        "\uf00a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -48,
+      "chars": [
+        "\uf00b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -52,
+      "chars": [
+        "\uf00c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -56,
+      "chars": [
+        "\uf00d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -60,
+      "chars": [
+        "\uf00e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -64,
+      "chars": [
+        "\uf00f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -68,
+      "chars": [
+        "\uf010"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -72,
+      "chars": [
+        "\uf011"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -76,
+      "chars": [
+        "\uf012"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -80,
+      "chars": [
+        "\uf013"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -84,
+      "chars": [
+        "\uf014"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -88,
+      "chars": [
+        "\uf015"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -92,
+      "chars": [
+        "\uf016"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -96,
+      "chars": [
+        "\uf017"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -100,
+      "chars": [
+        "\uf018"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -104,
+      "chars": [
+        "\uf019"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -108,
+      "chars": [
+        "\uf01a"
+      ]
+    },
+    {
       "type": "space",
       "advances": {
         "\uf810": -1,
