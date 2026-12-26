@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 from PIL import Image
@@ -7,6 +8,11 @@ def load(name):
 
 def cell():
     return Image.new("RGBA", (256, 256))
+
+# One bad provider makes Minecraft drop the whole font (every menu shows white boxes), so stop here.
+for provider in json.load(open("assets/minecraft/font/default.json"))["providers"]:
+    if provider["type"] == "bitmap" and provider["ascent"] > provider.get("height", 8):
+        raise ValueError(f"ascent {provider['ascent']} is higher than the height in {provider['file']}")
 
 output = Path(sys.argv[1])
 output.parent.mkdir(parents=True, exist_ok=True)
