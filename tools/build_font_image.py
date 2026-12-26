@@ -45,7 +45,14 @@ for tile in range(1, 10):
         cells.append(img)
 
 # \uF802: background of /profile
-cells.append(load("profile"))
+# Its buttons are the PNGs of BigMenus/profile/, pasted here (x, y in pixels of the menu).
+profile = load("profile")
+for name, position in {
+    "close": (9, 19), "info": (153, 19),
+    "settings": (8, 91), "items": (44, 91), "statistics": (98, 91), "trophy": (134, 91),
+}.items():
+    profile.alpha_composite(load(f"profile/{name}"), position)
+cells.append(profile)
 
 atlas = Image.new("RGBA", (8 * 256, 9 * 256))
 for i, img in enumerate(cells):
