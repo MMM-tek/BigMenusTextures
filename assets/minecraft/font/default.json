@@ -14,7 +14,7 @@
         "\uf86b\uf86c\uf86d\uf86e\uf86f\uf870\uf871\uf872",
         "\uf873\uf874\uf875\uf876\uf877\uf878\uf879\uf87a",
         "\uf87b\uf87c\uf87d\uf87e\uf87f\uf880\uf881\uf882",
-        "\uf883\uf884\uf885\u0000\u0000\u0000\u0000\u0000"
+        "\uf883\uf884\uf885\uf802\u0000\u0000\u0000\u0000"
       ]
     },
     {
@@ -159,6 +159,96 @@
         "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
         "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
         "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -33,
+      "chars": [
+        "\ue800"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -37,
+      "chars": [
+        "\ue801"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -41,
+      "chars": [
+        "\ue802"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -45,
+      "chars": [
+        "\ue803"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -49,
+      "chars": [
+        "\ue804"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -53,
+      "chars": [
+        "\ue805"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -57,
+      "chars": [
+        "\ue806"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/pixel.png",
+      "height": 4,
+      "ascent": -61,
+      "chars": [
+        "\ue807"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/online.png",
+      "height": 6,
+      "ascent": -60,
+      "chars": [
+        "\ue810"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/offline.png",
+      "height": 6,
+      "ascent": -60,
+      "chars": [
+        "\ue811"
       ]
     },
     {

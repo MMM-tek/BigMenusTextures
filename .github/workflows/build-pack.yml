@@ -43,6 +43,9 @@ jobs:
           pip install --quiet pillow
           python3 tools/build_font_image.py $GUI/bigmenus_font.png
 
+          # Face pixels and online/offline dot of /profile
+          cp BigMenus/pixel.png BigMenus/online.png BigMenus/offline.png $GUI/
+
           # nop texture — covers slots
           if [ -f BigMenus/bigmenus_nop.png ]; then
             cp BigMenus/bigmenus_nop.png pack/assets/bigmenus/textures/item/nop.png

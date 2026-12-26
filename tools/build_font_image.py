@@ -44,6 +44,9 @@ for tile in range(1, 10):
         img.paste(piece, (0, 17 + 18 * row))
         cells.append(img)
 
+# \uF802: background of /profile
+cells.append(load("profile"))
+
 atlas = Image.new("RGBA", (8 * 256, 9 * 256))
 for i, img in enumerate(cells):
     atlas.paste(img, (i % 8 * 256, i // 8 * 256))
