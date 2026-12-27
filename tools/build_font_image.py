@@ -59,7 +59,13 @@ for rows in range(3, 7):
     ImageDraw.Draw(img).rectangle((3, 17, 172, top - 1), fill=img.getpixel((4, 12)))
     cells.append(img)
 
-atlas = Image.new("RGBA", (8 * 256, 9 * 256))
+# \uF807-\uF80B: bigmenus_54_gui in the other sizes (background "bigmenus_<slots>")
+for slots in range(9, 54, 9):
+    img = cell()
+    img.paste(load(f"bigmenus_{slots}_gui").crop((0, 0, 176, slots * 2 + 113)), (0, 0))
+    cells.append(img)
+
+atlas = Image.new("RGBA", (8 * 256, 10 * 256))
 for i, img in enumerate(cells):
     atlas.paste(img, (i % 8 * 256, i // 8 * 256))
 atlas.save(output)
