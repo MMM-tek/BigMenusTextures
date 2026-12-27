@@ -1,7 +1,7 @@
 import json
 import sys
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw
 
 def load(name):
     return Image.open(f"BigMenus/{name}.png").convert("RGBA")
@@ -50,15 +50,11 @@ for tile in range(1, 10):
         img.paste(piece, (0, 17 + 18 * row))
         cells.append(img)
 
-# \uF802: background of /profile
-# Its buttons are the PNGs of BigMenus/profile/, pasted here (x, y in pixels of the menu).
-profile = load("profile")
-for name, position in {
-    "close": (9, 19), "info": (153, 19),
-    "settings": (8, 91), "items": (44, 91), "statistics": (98, 91), "trophy": (134, 91),
-}.items():
-    profile.alpha_composite(load(f"profile/{name}"), position)
-cells.append(profile)
+# \uF803-\uF806: chest of 3 to 6 rows without slot squares (background "panel_<rows>")
+for rows in range(3, 7):
+    img = cells[rows].copy()
+    ImageDraw.Draw(img).rectangle((3, 17, 172, 17 + rows * 18 - 1), fill=img.getpixel((4, 6)))
+    cells.append(img)
 
 atlas = Image.new("RGBA", (8 * 256, 9 * 256))
 for i, img in enumerate(cells):

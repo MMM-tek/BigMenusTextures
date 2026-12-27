@@ -14,7 +14,7 @@
         "\uf86b\uf86c\uf86d\uf86e\uf86f\uf870\uf871\uf872",
         "\uf873\uf874\uf875\uf876\uf877\uf878\uf879\uf87a",
         "\uf87b\uf87c\uf87d\uf87e\uf87f\uf880\uf881\uf882",
-        "\uf883\uf884\uf885\uf802\u0000\u0000\u0000\u0000"
+        "\uf883\uf884\uf885\uf803\uf804\uf805\uf806\u0000"
       ]
     },
     {
@@ -567,6 +567,285 @@
       ]
     },
     {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/close.png",
+      "height": 14,
+      "ascent": -6,
+      "chars": [
+        "\uf100"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/close.png",
+      "height": 14,
+      "ascent": -24,
+      "chars": [
+        "\uf101"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/close.png",
+      "height": 14,
+      "ascent": -42,
+      "chars": [
+        "\uf102"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/close.png",
+      "height": 14,
+      "ascent": -60,
+      "chars": [
+        "\uf103"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/close.png",
+      "height": 14,
+      "ascent": -78,
+      "chars": [
+        "\uf104"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/close.png",
+      "height": 14,
+      "ascent": -96,
+      "chars": [
+        "\uf105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/info.png",
+      "height": 14,
+      "ascent": -6,
+      "chars": [
+        "\uf108"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/info.png",
+      "height": 14,
+      "ascent": -24,
+      "chars": [
+        "\uf109"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/info.png",
+      "height": 14,
+      "ascent": -42,
+      "chars": [
+        "\uf10a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/info.png",
+      "height": 14,
+      "ascent": -60,
+      "chars": [
+        "\uf10b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/info.png",
+      "height": 14,
+      "ascent": -78,
+      "chars": [
+        "\uf10c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/info.png",
+      "height": 14,
+      "ascent": -96,
+      "chars": [
+        "\uf10d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_on.png",
+      "height": 11,
+      "ascent": -7,
+      "chars": [
+        "\uf110"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_on.png",
+      "height": 11,
+      "ascent": -25,
+      "chars": [
+        "\uf111"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_on.png",
+      "height": 11,
+      "ascent": -43,
+      "chars": [
+        "\uf112"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_on.png",
+      "height": 11,
+      "ascent": -61,
+      "chars": [
+        "\uf113"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_on.png",
+      "height": 11,
+      "ascent": -79,
+      "chars": [
+        "\uf114"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_on.png",
+      "height": 11,
+      "ascent": -97,
+      "chars": [
+        "\uf115"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_off.png",
+      "height": 11,
+      "ascent": -7,
+      "chars": [
+        "\uf118"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_off.png",
+      "height": 11,
+      "ascent": -25,
+      "chars": [
+        "\uf119"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_off.png",
+      "height": 11,
+      "ascent": -43,
+      "chars": [
+        "\uf11a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_off.png",
+      "height": 11,
+      "ascent": -61,
+      "chars": [
+        "\uf11b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_off.png",
+      "height": 11,
+      "ascent": -79,
+      "chars": [
+        "\uf11c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/switch_off.png",
+      "height": 11,
+      "ascent": -97,
+      "chars": [
+        "\uf11d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/slot.png",
+      "height": 18,
+      "ascent": -4,
+      "chars": [
+        "\uf120"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/slot.png",
+      "height": 18,
+      "ascent": -22,
+      "chars": [
+        "\uf121"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/slot.png",
+      "height": 18,
+      "ascent": -40,
+      "chars": [
+        "\uf122"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/slot.png",
+      "height": 18,
+      "ascent": -58,
+      "chars": [
+        "\uf123"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/slot.png",
+      "height": 18,
+      "ascent": -76,
+      "chars": [
+        "\uf124"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/slot.png",
+      "height": 18,
+      "ascent": -94,
+      "chars": [
+        "\uf125"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/banner.png",
+      "height": 20,
+      "ascent": 15,
+      "chars": [
+        "\uf130"
+      ]
+    },
+    {
       "type": "space",
       "advances": {
         "\uf810": -1,
@@ -586,6 +865,222 @@
         "\uf817": -128,
         "\uf827": 128
       }
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_settings.png",
+      "ascent": -6,
+      "height": 14,
+      "chars": [
+        "\uf138"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_settings.png",
+      "ascent": -24,
+      "height": 14,
+      "chars": [
+        "\uf139"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_settings.png",
+      "ascent": -42,
+      "height": 14,
+      "chars": [
+        "\uf13a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_settings.png",
+      "ascent": -60,
+      "height": 14,
+      "chars": [
+        "\uf13b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_settings.png",
+      "ascent": -78,
+      "height": 14,
+      "chars": [
+        "\uf13c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_settings.png",
+      "ascent": -96,
+      "height": 14,
+      "chars": [
+        "\uf13d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_items.png",
+      "ascent": -6,
+      "height": 14,
+      "chars": [
+        "\uf140"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_items.png",
+      "ascent": -24,
+      "height": 14,
+      "chars": [
+        "\uf141"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_items.png",
+      "ascent": -42,
+      "height": 14,
+      "chars": [
+        "\uf142"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_items.png",
+      "ascent": -60,
+      "height": 14,
+      "chars": [
+        "\uf143"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_items.png",
+      "ascent": -78,
+      "height": 14,
+      "chars": [
+        "\uf144"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_items.png",
+      "ascent": -96,
+      "height": 14,
+      "chars": [
+        "\uf145"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_statistics.png",
+      "ascent": -6,
+      "height": 14,
+      "chars": [
+        "\uf148"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_statistics.png",
+      "ascent": -24,
+      "height": 14,
+      "chars": [
+        "\uf149"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_statistics.png",
+      "ascent": -42,
+      "height": 14,
+      "chars": [
+        "\uf14a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_statistics.png",
+      "ascent": -60,
+      "height": 14,
+      "chars": [
+        "\uf14b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_statistics.png",
+      "ascent": -78,
+      "height": 14,
+      "chars": [
+        "\uf14c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_statistics.png",
+      "ascent": -96,
+      "height": 14,
+      "chars": [
+        "\uf14d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_trophy.png",
+      "ascent": -6,
+      "height": 14,
+      "chars": [
+        "\uf150"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_trophy.png",
+      "ascent": -24,
+      "height": 14,
+      "chars": [
+        "\uf151"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_trophy.png",
+      "ascent": -42,
+      "height": 14,
+      "chars": [
+        "\uf152"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_trophy.png",
+      "ascent": -60,
+      "height": 14,
+      "chars": [
+        "\uf153"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_trophy.png",
+      "ascent": -78,
+      "height": 14,
+      "chars": [
+        "\uf154"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "minecraft:gui/container/button_trophy.png",
+      "ascent": -96,
+      "height": 14,
+      "chars": [
+        "\uf155"
+      ]
     }
   ]
 }

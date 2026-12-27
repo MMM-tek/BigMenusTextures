@@ -46,6 +46,13 @@ jobs:
           # Face pixels and online/offline dot of /profile
           cp BigMenus/pixel.png BigMenus/online.png BigMenus/offline.png $GUI/
 
+          # Sprites usable in any menu
+          cp BigMenus/close.png BigMenus/info.png BigMenus/switch_on.png BigMenus/switch_off.png BigMenus/slot.png BigMenus/banner.png $GUI/
+
+          for name in settings items statistics trophy; do
+            cp BigMenus/profile/$name.png $GUI/button_$name.png
+          done
+
           # nop texture — covers slots
           if [ -f BigMenus/bigmenus_nop.png ]; then
             cp BigMenus/bigmenus_nop.png pack/assets/bigmenus/textures/item/nop.png
