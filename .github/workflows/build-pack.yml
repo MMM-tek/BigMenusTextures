@@ -47,7 +47,7 @@ jobs:
           cp BigMenus/pixel.png BigMenus/online.png BigMenus/offline.png $GUI/
 
           # Sprites usable in any menu
-          cp BigMenus/close.png BigMenus/info.png BigMenus/switch_on.png BigMenus/switch_off.png BigMenus/slot.png BigMenus/banner.png $GUI/
+          cp BigMenus/close.png BigMenus/info.png BigMenus/switch_on.png BigMenus/switch_off.png BigMenus/slot.png $GUI/
 
           for name in settings items statistics trophy; do
             cp BigMenus/profile/$name.png $GUI/button_$name.png

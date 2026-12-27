@@ -50,10 +50,13 @@ for tile in range(1, 10):
         img.paste(piece, (0, 17 + 18 * row))
         cells.append(img)
 
-# \uF803-\uF806: chest of 3 to 6 rows without slot squares (background "panel_<rows>")
+# \uF803-\uF806: 3 to 6 rows with the title plate of bigmenus_54_gui and no slot squares ("panel_<rows>")
 for rows in range(3, 7):
-    img = cells[rows].copy()
-    ImageDraw.Draw(img).rectangle((3, 17, 172, 17 + rows * 18 - 1), fill=img.getpixel((4, 6)))
+    top = rows * 18 + 17
+    img = cell()
+    img.paste(menu.crop((0, 0, 176, top)), (0, 0))
+    img.paste(menu.crop((0, 126, 176, 222)), (0, top))
+    ImageDraw.Draw(img).rectangle((3, 17, 172, top - 1), fill=img.getpixel((4, 12)))
     cells.append(img)
 
 atlas = Image.new("RGBA", (8 * 256, 9 * 256))

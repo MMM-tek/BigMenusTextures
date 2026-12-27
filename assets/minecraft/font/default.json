@@ -837,15 +837,6 @@
       ]
     },
     {
-      "type": "bitmap",
-      "file": "minecraft:gui/container/banner.png",
-      "height": 20,
-      "ascent": 15,
-      "chars": [
-        "\uf130"
-      ]
-    },
-    {
       "type": "space",
       "advances": {
         "\uf810": -1,
