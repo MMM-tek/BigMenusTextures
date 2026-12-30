@@ -2,6 +2,5 @@
 
 Resource pack textures for the Big Menus plugin.
 
-**IMPORTANT:** All assets in this repository are protected by a proprietary license. See the LICENSE file.
-
-You are not allowed to use, copy, or redistribute any of these textures without explicit permission from the author.
+You may use them with Big Menus on your server, and adapt them for it. Selling them, re-uploading
+them or using them in other projects is not allowed. See [LICENSE](LICENSE).

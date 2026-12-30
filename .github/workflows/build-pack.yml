@@ -53,6 +53,9 @@ jobs:
             cp BigMenus/profile/$name.png $GUI/button_$name.png
           done
 
+          # Tools of the map art editor, items with their own model
+          cp BigMenus/tools/*.png pack/assets/bigmenus/textures/item/
+
           # nop texture — covers slots
           if [ -f BigMenus/bigmenus_nop.png ]; then
             cp BigMenus/bigmenus_nop.png pack/assets/bigmenus/textures/item/nop.png

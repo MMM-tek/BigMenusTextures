@@ -861,8 +861,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_settings.png",
-      "ascent": -6,
-      "height": 14,
+      "ascent": -4,
+      "height": 18,
       "chars": [
         "\uf138"
       ]
@@ -870,8 +870,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_settings.png",
-      "ascent": -24,
-      "height": 14,
+      "ascent": -22,
+      "height": 18,
       "chars": [
         "\uf139"
       ]
@@ -879,8 +879,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_settings.png",
-      "ascent": -42,
-      "height": 14,
+      "ascent": -40,
+      "height": 18,
       "chars": [
         "\uf13a"
       ]
@@ -888,8 +888,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_settings.png",
-      "ascent": -60,
-      "height": 14,
+      "ascent": -58,
+      "height": 18,
       "chars": [
         "\uf13b"
       ]
@@ -897,8 +897,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_settings.png",
-      "ascent": -78,
-      "height": 14,
+      "ascent": -76,
+      "height": 18,
       "chars": [
         "\uf13c"
       ]
@@ -906,8 +906,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_settings.png",
-      "ascent": -96,
-      "height": 14,
+      "ascent": -94,
+      "height": 18,
       "chars": [
         "\uf13d"
       ]
@@ -915,8 +915,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_items.png",
-      "ascent": -6,
-      "height": 14,
+      "ascent": -4,
+      "height": 18,
       "chars": [
         "\uf140"
       ]
@@ -924,8 +924,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_items.png",
-      "ascent": -24,
-      "height": 14,
+      "ascent": -22,
+      "height": 18,
       "chars": [
         "\uf141"
       ]
@@ -933,8 +933,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_items.png",
-      "ascent": -42,
-      "height": 14,
+      "ascent": -40,
+      "height": 18,
       "chars": [
         "\uf142"
       ]
@@ -942,8 +942,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_items.png",
-      "ascent": -60,
-      "height": 14,
+      "ascent": -58,
+      "height": 18,
       "chars": [
         "\uf143"
       ]
@@ -951,8 +951,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_items.png",
-      "ascent": -78,
-      "height": 14,
+      "ascent": -76,
+      "height": 18,
       "chars": [
         "\uf144"
       ]
@@ -960,8 +960,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_items.png",
-      "ascent": -96,
-      "height": 14,
+      "ascent": -94,
+      "height": 18,
       "chars": [
         "\uf145"
       ]
@@ -969,8 +969,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_statistics.png",
-      "ascent": -6,
-      "height": 14,
+      "ascent": -4,
+      "height": 18,
       "chars": [
         "\uf148"
       ]
@@ -978,8 +978,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_statistics.png",
-      "ascent": -24,
-      "height": 14,
+      "ascent": -22,
+      "height": 18,
       "chars": [
         "\uf149"
       ]
@@ -987,8 +987,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_statistics.png",
-      "ascent": -42,
-      "height": 14,
+      "ascent": -40,
+      "height": 18,
       "chars": [
         "\uf14a"
       ]
@@ -996,8 +996,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_statistics.png",
-      "ascent": -60,
-      "height": 14,
+      "ascent": -58,
+      "height": 18,
       "chars": [
         "\uf14b"
       ]
@@ -1005,8 +1005,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_statistics.png",
-      "ascent": -78,
-      "height": 14,
+      "ascent": -76,
+      "height": 18,
       "chars": [
         "\uf14c"
       ]
@@ -1014,8 +1014,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_statistics.png",
-      "ascent": -96,
-      "height": 14,
+      "ascent": -94,
+      "height": 18,
       "chars": [
         "\uf14d"
       ]
@@ -1023,8 +1023,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_trophy.png",
-      "ascent": -6,
-      "height": 14,
+      "ascent": -4,
+      "height": 18,
       "chars": [
         "\uf150"
       ]
@@ -1032,8 +1032,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_trophy.png",
-      "ascent": -24,
-      "height": 14,
+      "ascent": -22,
+      "height": 18,
       "chars": [
         "\uf151"
       ]
@@ -1041,8 +1041,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_trophy.png",
-      "ascent": -42,
-      "height": 14,
+      "ascent": -40,
+      "height": 18,
       "chars": [
         "\uf152"
       ]
@@ -1050,8 +1050,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_trophy.png",
-      "ascent": -60,
-      "height": 14,
+      "ascent": -58,
+      "height": 18,
       "chars": [
         "\uf153"
       ]
@@ -1059,8 +1059,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_trophy.png",
-      "ascent": -78,
-      "height": 14,
+      "ascent": -76,
+      "height": 18,
       "chars": [
         "\uf154"
       ]
@@ -1068,8 +1068,8 @@
     {
       "type": "bitmap",
       "file": "minecraft:gui/container/button_trophy.png",
-      "ascent": -96,
-      "height": 14,
+      "ascent": -94,
+      "height": 18,
       "chars": [
         "\uf155"
       ]
