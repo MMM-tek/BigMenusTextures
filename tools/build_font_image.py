@@ -22,13 +22,8 @@ menu = cell()
 menu.paste(load("bigmenus_54_gui").crop((0, 0, 176, 222)), (0, 0))
 cells = [menu]
 
-chest = load("bigmenus_generic_54_gui")
-for rows in range(1, 7):
-    top = rows * 18 + 17
-    img = cell()
-    img.paste(chest.crop((0, 0, 176, top)), (0, 0))
-    img.paste(chest.crop((0, 126, 176, 222)), (0, top))
-    cells.append(img)
+# Six empty cells keep the positions of the other glyphs in the image
+cells += [cell() for _ in range(6)]
 
 nop = load("bigmenus_nop")
 for row in range(6):
@@ -42,7 +37,7 @@ for row in range(6):
 for tile in range(1, 10):
     toast = load(f"toast_{tile}")
     if toast.size != (18, 18):
-        raise ValueError(f"toast_{tile}.png debe medir 18x18")
+        raise ValueError(f"toast_{tile}.png must be 18x18")
     piece = nop.copy()
     piece.alpha_composite(toast)
     for row in range(6):

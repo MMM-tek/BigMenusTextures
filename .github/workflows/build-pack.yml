@@ -37,8 +37,6 @@ jobs:
           fi
 
           GUI=pack/assets/minecraft/textures/gui/container
-          # Vanilla chest texture is transparent: the plugin draws our images through the font
-          cp BigMenus/generic_54_gui.png $GUI/generic_54.png
           # One image with every glyph: menu, chests of 1-6 rows and slot covers
           pip install --quiet pillow
           python3 tools/build_font_image.py $GUI/bigmenus_font.png
@@ -80,6 +78,3 @@ jobs:
           git add -f BigMenusTextures.zip
           git commit -m "Update BigMenusTextures.zip (auto-generated)" || echo "No changes to commit"
           git push
-
-      - name: Refresh the CDN copy the plugin downloads
-        run: curl -fsS https://purge.jsdelivr.net/gh/MMM-tek/BigMenusTextures@main/BigMenusTextures.zip || echo "Purge failed"
