@@ -49,8 +49,9 @@ jobs:
           # Sprites usable in any menu
           cp BigMenus/close.png BigMenus/info.png BigMenus/switch_on.png BigMenus/switch_off.png BigMenus/slot.png $GUI/
 
-          # Icons of the buttons: replace them with your own (up to 16x12, transparent background)
-          python3 tools/build_icons.py $GUI
+          for name in settings items statistics trophy; do
+            cp BigMenus/profile/$name.png $GUI/button_$name.png
+          done
 
           # Tools of the map art editor, items with their own model
           cp BigMenus/tools/*.png pack/assets/bigmenus/textures/item/
